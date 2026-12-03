@@ -1,4 +1,4 @@
-package iku.proyects.supermercado_vega;
+package iku.proyects.supermercado_vega.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
