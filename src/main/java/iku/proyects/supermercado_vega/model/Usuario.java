@@ -7,17 +7,30 @@ public abstract class Usuario {
     protected String fApellido;
     protected String sApellido;
     protected int fono;
+    protected String password;
 
-    public Usuario(String run, String fNombre, String sNombre, String fApellido, String sApellido, int fono) {
+    public Usuario(String run, String fNombre, String sNombre, String fApellido, String sApellido, int fono, String password) {
         setRun(run);
         setfNombre(fNombre);
         setsNombre(sNombre);
         setfApellido(fApellido);
         setsApellido(sApellido);
         setFono(fono);
+        setPassword(password);
     }
 
     // getters y setters
+
+    public void setPassword(String password) {
+        if (password.length() < 8 || password.isBlank()){
+            throw new IllegalArgumentException("La contraseña debe ser de min 8 caracteres.");
+        }
+        this.password = password;
+    }
+
+    private String getPassword() {
+        return password;
+    }
 
     public String getRun() {
         return run;
@@ -95,4 +108,7 @@ public abstract class Usuario {
 
     public abstract String obtenerPermiso();
 
+    public boolean verificarContrasena(String intento){
+        return this.password.equals(intento);
+    }
 }
