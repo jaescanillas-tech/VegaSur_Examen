@@ -1,0 +1,98 @@
+package iku.proyects.supermercado_vega.model;
+
+public abstract class Usuario {
+    protected String run;
+    protected String fNombre;
+    protected String sNombre;
+    protected String fApellido;
+    protected String sApellido;
+    protected int fono;
+
+    public Usuario(String run, String fNombre, String sNombre, String fApellido, String sApellido, int fono) {
+        setRun(run);
+        setfNombre(fNombre);
+        setsNombre(sNombre);
+        setfApellido(fApellido);
+        setsApellido(sApellido);
+        setFono(fono);
+    }
+
+    // getters y setters
+
+    public String getRun() {
+        return run;
+    }
+
+    public void setRun(String run) {
+        if (run.length() != 9) {
+            throw new IllegalArgumentException("El run debe ser integrando solo numeros y con digito verificador (Digitos o K).");
+        }
+        this.run = run;
+    }
+
+    public String getfNombre() {
+        return fNombre;
+    }
+
+    public void setfNombre(String fNombre) {
+        if (fNombre.length() >= 20 || fNombre.isBlank()) {
+            throw new IllegalArgumentException("Tu nombre solo debe contener letras, sin simbolos ni numeros.");
+        }
+        this.fNombre = fNombre;
+    }
+
+    public String getsNombre() {
+        return sNombre;
+    }
+
+    public void setsNombre(String sNombre) {
+        if (sNombre.length() >= 20 || sNombre.isBlank()) {
+        throw new IllegalArgumentException("Tu nombre solo debe contener letras, sin simbolos ni numeros.");
+    }
+        this.sNombre = sNombre;
+}
+
+    public String getfApellido() {
+        return fApellido;
+    }
+
+    public void setfApellido(String fApellido) {
+        if (fApellido.length() >= 20 || fApellido.isBlank()){
+        throw new IllegalArgumentException("Tu apellido solo debe contener letras, sin simbolos ni numeros.");
+        }
+        this.fApellido = fApellido;
+    }
+
+    public String getsApellido() {
+        return sApellido;
+    }
+
+    public void setsApellido(String sApellido) {
+        if (sApellido.length() >= 20 || sApellido.isBlank()) {
+            throw new IllegalArgumentException("Tu apellido solo debe contener letras, sin simbolos ni numeros.");
+        }
+        this.sNombre = sNombre;
+    }
+
+    public int getFono() {
+        return this.fono;
+    }
+
+    public void setFono(int fono) {
+        if (fono != 8) {
+            throw new IllegalArgumentException("El fono tiene que ser de 8 digitos");
+        }
+        this.fono = fono;
+    }
+
+    // metodos
+
+    public String nombreCompleto() {
+        return fNombre + " " +sNombre + " " + fApellido + " " + sApellido;
+    }
+
+    public abstract String getRol();
+
+    public abstract String obtenerPermiso();
+
+}
