@@ -138,5 +138,6 @@ public abstract class Producto implements Vendible {
     public boolean isDisponibleVenta() {
         return estado == Estado.EnGondola && stock > 0;
     }
+
 }
 
