@@ -1,4 +1,6 @@
-package iku.proyects.supermercado_vega.model;
+package iku.proyects.supermercado_vega.model.Users;
+
+import java.util.List;
 
 public abstract class Usuario {
     protected String run;
@@ -6,10 +8,11 @@ public abstract class Usuario {
     protected String sNombre;
     protected String fApellido;
     protected String sApellido;
-    protected int fono;
+    protected String fono;
     protected String password;
+    private List<Permisos> permisos;
 
-    public Usuario(String run, String fNombre, String sNombre, String fApellido, String sApellido, int fono, String password) {
+    public Usuario(String run, String fNombre, String sNombre, String fApellido, String sApellido, String fono, String password) {
         setRun(run);
         setfNombre(fNombre);
         setsNombre(sNombre);
@@ -20,6 +23,14 @@ public abstract class Usuario {
     }
 
     // getters y setters
+
+    public List<Permisos> getPermisos() {
+        return permisos;
+    }
+
+    public void setPermisos(List<Permisos> permisos) {
+        this.permisos = permisos;
+    }
 
     public void setPassword(String password) {
         if (password.length() < 8 || password.isBlank()){
@@ -84,16 +95,16 @@ public abstract class Usuario {
         if (sApellido.length() >= 20 || sApellido.isBlank()) {
             throw new IllegalArgumentException("Tu apellido solo debe contener letras, sin simbolos ni numeros.");
         }
-        this.sNombre = sNombre;
+        this.sApellido = sApellido;
     }
 
-    public int getFono() {
+    public String getFono() {
         return this.fono;
     }
 
-    public void setFono(int fono) {
-        if (fono != 8) {
-            throw new IllegalArgumentException("El fono tiene que ser de 8 digitos");
+    public void setFono(String fono) {
+        if (fono.length() < 9 || fono.length() > 9 || fono.isBlank()) {
+            throw new IllegalArgumentException("El fono tiene que ser de 9 digitos");
         }
         this.fono = fono;
     }
@@ -106,7 +117,7 @@ public abstract class Usuario {
 
     public abstract String getRol();
 
-    public abstract String obtenerPermiso();
+    public abstract void obtenerPermiso();
 
     public boolean verificarContrasena(String intento){
         return this.password.equals(intento);
