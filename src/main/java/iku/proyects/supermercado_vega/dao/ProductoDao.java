@@ -5,7 +5,6 @@ import iku.proyects.supermercado_vega.model.Productos.Producto;
 import java.util.List;
 
 public interface ProductoDao {
-
     // Productos
 
     List<Producto> obtenerProducto() throws PersistenciaException;
