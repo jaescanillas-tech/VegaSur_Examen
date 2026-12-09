@@ -1,5 +1,8 @@
 package iku.proyects.supermercado_vega.model.Users;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Cajero extends Usuario{
     private String rol;
 
@@ -15,6 +18,9 @@ public class Cajero extends Usuario{
 
     @Override
     public void obtenerPermiso() {
+        List<Permisos> permisos = new ArrayList<>();
+        permisos.add(Permisos.Caja);
+        this.setPermisos(permisos);
     }
 
     public void registrarCompra(){
