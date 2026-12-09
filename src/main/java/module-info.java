@@ -2,6 +2,7 @@ module iku.proyects.supermercado_vega {
     requires javafx.controls;
     requires javafx.fxml;
     requires jdk.jdi;
+    requires java.sql;
 
 
     opens iku.proyects.supermercado_vega to javafx.fxml;

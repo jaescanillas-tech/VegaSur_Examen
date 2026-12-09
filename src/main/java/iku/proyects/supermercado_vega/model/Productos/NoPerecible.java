@@ -1,4 +1,25 @@
 package iku.proyects.supermercado_vega.model.Productos;
 
-public class NoPerecible {
+import java.time.LocalDate;
+
+public class NoPerecible extends Producto{
+
+    public NoPerecible(String codigo, String nombre, String marca, int stock, double precioVenta, double precioCompra, LocalDate fecha_elab, String proveedor) {
+        super(codigo, nombre, marca, stock, precioVenta, precioCompra, fecha_elab, proveedor);
+    }
+
+    @Override
+    public String getTipo() {
+        return "No Perecible";
+    }
+
+    @Override
+    public int obtenerCapacidadMaxima() {
+        return 0;
+    }
+
+    @Override
+    public double calcularPrecioFinal() {
+        return 0;
+    }
 }
