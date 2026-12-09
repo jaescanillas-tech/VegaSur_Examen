@@ -9,7 +9,6 @@ public class ConexionDB {
     private static final String USUARIO = "bodega";
     private static final String CLAVE = "bodega";
 
-
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
