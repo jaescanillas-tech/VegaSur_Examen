@@ -2,6 +2,7 @@ package iku.proyects.supermercado_vega.model.Productos;
 
 
 import java.time.LocalDate;
+import java.util.List;
 
 
 public abstract class Producto implements Vendible {

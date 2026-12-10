@@ -1,14 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
-</AnchorPane>
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="900.0" prefHeight="650.0" prefWidth="1000.0" styleClass="box_fondo1" stylesheets="@css/bodegaStyle.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <HBox prefHeight="40.0" prefWidth="700.0" styleClass="bar_sup" stylesheets="@css/bodegaStyle.css" />
+      <Label prefHeight="30.0" prefWidth="110.0" text="Super Vega">
+         <font>
+            <Font size="20.0" />
+         </font>
+         <VBox.margin>
+            <Insets left="20.0" top="20.0" />
+         </VBox.margin>
+      </Label>
+      <Label text="Sistema bodega">
+         <font>
+            <Font size="14.0" />
+         </font>
+         <VBox.margin>
+            <Insets left="25.0" top="5.0" />
+         </VBox.margin>
+      </Label>
+      <HBox prefHeight="304.0" prefWidth="700.0">
+         <children>
+            <VBox prefHeight="304.0" prefWidth="324.0">
+               <children>
+                  <Label text="Codigo" />
+                  <Label text="Nombre" />
+                  <Label text="Marca" />
+                  <Label text="Cantidad" />
+                  <Label text="Fecha Elaboracion" />
+                  <HBox prefHeight="27.0" prefWidth="180.0">
+                     <children>
+                        <Label text="Tipo Producto" />
+                        <ChoiceBox fx:id="tipoProducto" prefWidth="150.0" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <TableView prefHeight="200.0" prefWidth="200.0">
+              <columns>
+                <TableColumn prefWidth="75.0" text="C1" />
+                <TableColumn prefWidth="75.0" text="C2" />
+                  <TableColumn prefWidth="75.0" text="Column X" />
+              </columns>
+            </TableView>
+         </children>
+      </HBox>
+   </children>
+</VBox>

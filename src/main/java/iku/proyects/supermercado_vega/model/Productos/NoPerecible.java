@@ -15,7 +15,7 @@ public class NoPerecible extends Producto{
 
     @Override
     public int obtenerCapacidadMaxima() {
-        return 0;
+        return 20;
     }
 
     @Override

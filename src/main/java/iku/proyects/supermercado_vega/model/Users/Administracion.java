@@ -7,7 +7,7 @@ import java.util.List;
 public class Administracion extends Usuario{
     private String rol;
 
-    public Administracion(String run, String fNombre, String sNombre, String fApellido, String sApellido, String fono, String password) {
+    public Administracion(String run, String fNombre, String sNombre, String fApellido, String sApellido, String fono, String password, int tipoUsuario) {
         super(run, fNombre, sNombre, fApellido, sApellido, fono, password);
         this.rol = "Administracion";
     }
@@ -20,16 +20,5 @@ public class Administracion extends Usuario{
         this.rol = rol;
     }
 
-
-    @Override
-    public void obtenerPermiso() {
-        List<Permisos> permisos = new ArrayList<>();
-        permisos.add(Permisos.Inventario);
-        permisos.add(Permisos.SistemaUsuarios);
-        permisos.add(Permisos.VerProveedores);
-        permisos.add(Permisos.VerVentas);
-
-        this.setPermisos(permisos);
-    }
 
 }

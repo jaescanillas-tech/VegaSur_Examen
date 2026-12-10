@@ -19,19 +19,19 @@ public class ProductoMapper {
         int precio_compr = rs.getInt("precio_compr");
         int precio_venta = rs.getInt("precio_venta");
         int id_prov = rs.getInt("id_prov");
+        String nomProv = rs.getString("nom_prov");
         int id_tipoProducto = rs.getInt("id_tipoProducto");
 
         Producto producto;
 
         if (id_tipoProducto == 1) {
             producto = new NoPerecible(
-              codigo, nom_prod, marca, stock, date_elab, precio_compr, precio_venta, id_prov
+              codigo, nom_prod, marca, stock, precio_venta, precio_compr, date_elab, nomProv
             );
         } else if (id_tipoProducto == 2) {
             LocalDate date_venc = rs.getDate("date_venc").toLocalDate();
             producto = new Perecible(
-                    codigo, nom_prod, marca, stock, date_elab, precio_compr, precio_venta, id_prov, date_venc
-            );
+                    codigo, nom_prod, marca, stock, precio_venta, precio_compr, date_elab, nom_prod, date_venc);
         } else {
             throw new SQLException("Solo debes ingresar 1 (No Perecible) o 2 (Perecible).");
         }

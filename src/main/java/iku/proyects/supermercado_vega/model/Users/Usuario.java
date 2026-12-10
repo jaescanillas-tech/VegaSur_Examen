@@ -10,27 +10,22 @@ public abstract class Usuario {
     protected String sApellido;
     protected String fono;
     protected String password;
-    private List<Permisos> permisos;
 
     public Usuario(String run, String fNombre, String sNombre, String fApellido, String sApellido, String fono, String password) {
         setRun(run);
         setfNombre(fNombre);
-        setsNombre(sNombre);
+        if (sNombre != null) {
+            setsNombre(sNombre);
+        }
         setfApellido(fApellido);
-        setsApellido(sApellido);
+        if (sApellido != null) {
+            setsApellido(sApellido);
+        }
         setFono(fono);
         setPassword(password);
     }
 
     // getters y setters
-
-    public List<Permisos> getPermisos() {
-        return permisos;
-    }
-
-    public void setPermisos(List<Permisos> permisos) {
-        this.permisos = permisos;
-    }
 
     public void setPassword(String password) {
         if (password.length() < 8 || password.isBlank()){
@@ -59,7 +54,7 @@ public abstract class Usuario {
     }
 
     public void setfNombre(String fNombre) {
-        if (fNombre.length() >= 20 || fNombre.isBlank()) {
+        if (fNombre.length() > 20 || fNombre.isBlank()) {
             throw new IllegalArgumentException("Tu nombre solo debe contener letras, sin simbolos ni numeros.");
         }
         this.fNombre = fNombre;
@@ -112,12 +107,18 @@ public abstract class Usuario {
     // metodos
 
     public String nombreCompleto() {
-        return fNombre + " " +sNombre + " " + fApellido + " " + sApellido;
+        String nomCompleto = fNombre;
+        if (sNombre != null ) {
+            nomCompleto += " " + sNombre;
+        }
+        nomCompleto += " " + fApellido;
+        if (sApellido != null) {
+            nomCompleto += " " + sApellido;
+        }
+        return nomCompleto;
     }
 
     public abstract String getRol();
-
-    public abstract void obtenerPermiso();
 
     public boolean verificarContrasena(String intento){
         return this.password.equals(intento);
