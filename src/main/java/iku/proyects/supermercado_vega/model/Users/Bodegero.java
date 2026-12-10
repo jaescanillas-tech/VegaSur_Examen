@@ -1,34 +1,49 @@
 package iku.proyects.supermercado_vega.model.Users;
 
+import iku.proyects.supermercado_vega.model.Productos.Estado;
+import iku.proyects.supermercado_vega.model.Productos.Inventario;
+import iku.proyects.supermercado_vega.model.Productos.Producto;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Bodegero extends Usuario {
-    private String rol;
 
-    public Bodegero(String run, String fNombre, String sNombre, String fApellido, String sApellido, String fono, String password, String rol) {
+    public Bodegero(String run, String fNombre, String sNombre, String fApellido, String sApellido, String fono, String password) {
         super(run, fNombre, sNombre, fApellido, sApellido, fono, password);
-        this.rol = "Bodegero";
     }
 
     @Override
     public String getRol() {
-        return rol;
+        return "Bodegero";
     }
 
-    @Override
-    public void obtenerPermiso() {
-        List<Permisos> permisos = new ArrayList<>();
-        permisos.add(Permisos.Inventario);
-        this.setPermisos(permisos);
+    public void recibirInventarioProveedores(Inventario inventario, Producto producto) {
+        inventario.agregarProductos(producto);
     }
 
-    public void recibirInventarioProveedores(){
+    public void ponerEnGondola(Producto producto) {
+        if (producto.getEstado() != Estado.EnBodega) {
+            throw new IllegalArgumentException("Solo se puede pasar a góndola un producto que está en bodega.");
+        }
+        producto.avanzarEstado();
     }
 
-    public void ordenarInventario() {
+    public void marcarAgotado(Producto producto) {
+        if (producto.getEstado() != Estado.EnGondola) {
+            throw new IllegalArgumentException("Solo se puede marcar como agotado un producto que está en góndola.");
+        }
+        producto.avanzarEstado();
     }
 
-    public void manejarInventarioTotalBodega(){
+    public List<Producto> manejarInventarioTotalBodega(Inventario inventario) {
+        List<Producto> enBodega = new ArrayList<>();
+        for (Producto p : inventario.listar()) {
+            if (p.getEstado() == Estado.EnBodega) {
+                enBodega.add(p);
+            }
+        }
+        return enBodega;
     }
+
 }

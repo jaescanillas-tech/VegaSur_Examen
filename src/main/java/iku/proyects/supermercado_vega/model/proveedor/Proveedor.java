@@ -1,61 +1,42 @@
 package iku.proyects.supermercado_vega.model.proveedor;
 
-import iku.proyects.supermercado_vega.model.Productos.Producto;
-
-import java.util.ArrayList;
-import java.util.List;
-
 public class Proveedor {
-    private String nombreProveedor;
-    private String ciudadDeProveedor;
-    private List<Producto> productos = new ArrayList<>();
+    private int id;
+    private String nombre;
+    private Comuna comuna;
 
-    public Proveedor(String nombreProveedor, String ciudadDeProveedor, List<Producto> productos) {
-        this.nombreProveedor = nombreProveedor;
-        this.ciudadDeProveedor = ciudadDeProveedor;
-        setProductos(productos);
+    public Proveedor(String nombre, Comuna comuna) {
+        this.nombre = nombre;
+        this.comuna = comuna;
     }
 
-    public String getNombreProveedor() {
-        return nombreProveedor;
+    public int getId() {
+        return id;
     }
 
-    public void setNombreProveedor(String nombreProveedor) {
-        this.nombreProveedor = nombreProveedor;
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public String getCiudadDeProveedor() {
-        return ciudadDeProveedor;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setCiudadDeProveedor(String ciudadDeProveedor) {
-        this.ciudadDeProveedor = ciudadDeProveedor;
-    }
-
-    public List<Producto> getProductos() {
-        return productos;
-    }
-
-    public void setProductos(List<Producto> productos) {
-        if (productos == null || productos.size() > 4) {
-            throw new IllegalArgumentException("Un proveedor puede tener entre 0 y 4 productos.");
+    public void setNombre(String nombre) {
+        if (nombre == null || nombre.isBlank() || nombre.length() > 25) {
+            throw new IllegalArgumentException("El nombre del proveedor no puede quedar vacio y debe ser de maximo 25 caracteres.");
         }
-        this.productos = productos;
+        this.nombre = nombre;
     }
 
-    public void pedirProducto(Producto producto) {
-        if (productos.size() >= 4) {
-            throw new IllegalArgumentException("Un proveedor no puede tener más de 4 productos.");
+    public Comuna getComuna() {
+        return comuna;
+    }
+
+    public void setComuna(Comuna comuna) {
+        if (comuna == null) {
+            throw new IllegalArgumentException("El proveedor debe tener una comuna.");
         }
-        productos.add(producto);
-    }
-
-    public void despachoProducto() {
-    }
-
-    public void cobrarProductosDespachados() {
-    }
-
-    public void listaProductosDespachados() {
+        this.comuna = comuna;
     }
 }
