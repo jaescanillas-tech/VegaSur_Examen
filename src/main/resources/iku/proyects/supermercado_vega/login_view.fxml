@@ -1,14 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 
-<VBox alignment="CENTER" prefHeight="151.0" prefWidth="215.0" spacing="20.0" styleClass="prueba" stylesheets="@css/login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iku.proyects.supermercado_vega.controller.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
+<StackPane prefHeight="650.0" prefWidth="1000.0" stylesheets="@css/loginStyle.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iku.proyects.supermercado_vega.controller.LoginController">
+    <children>
 
-    <Label fx:id="welcomeText" />
-    <Button onAction="#onHelloButtonClick" text="Hello!" />
-</VBox>
+        <VBox fx:id="vbox1">
+            <children>
+                <Region fx:id="region1" prefHeight="90.0" styleClass="banda-menta" />
+                <Region fx:id="region2" styleClass="banda-azul" VBox.vgrow="ALWAYS" />
+                <Region fx:id="region3" prefHeight="90.0" styleClass="banda-menta" />
+            </children>
+        </VBox>
+
+        <VBox fx:id="vbox2" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="420.0" spacing="16.0" styleClass="tarjeta-login">
+            <children>
+
+                <HBox fx:id="hbox1" alignment="CENTER" spacing="14.0">
+                    <children>
+                        <Pane fx:id="panePolygons" prefHeight="50.0" prefWidth="60.0">
+                            <children>
+                                <Polygon fx:id="polygon1" fill="#63CAA7" points="0.0,50.0,30.0,0.0,30.0,50.0" />
+                                <Polygon fx:id="polygon2" fill="#FFC172" points="30.0,0.0,60.0,50.0,30.0,50.0" />
+                            </children>
+                        </Pane>
+                        <VBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label fx:id="labelSuperVega" styleClass="logo-texto-login" text="Super Vega" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <Label fx:id="labelTitulo" styleClass="titulo-login" text="Iniciar sesión" />
+
+                <VBox fx:id="vbox3" maxWidth="Infinity" spacing="8.0">
+                    <children>
+                        <Label fx:id="labelIngresoRUN" styleClass="etiqueta-campo" text="Ingrese su RUN:" />
+                        <TextField fx:id="textRUN" maxWidth="Infinity" prefHeight="40.0" promptText="12345678K" styleClass="campo-login" />
+
+                        <Label fx:id="labelIngresoContrasenia" styleClass="etiqueta-campo" text="Ingrese su contraseña:" />
+                        <PasswordField fx:id="textContrasenia" maxWidth="Infinity" prefHeight="40.0" styleClass="campo-login" />
+
+                        <Label fx:id="labelError" maxWidth="Infinity" styleClass="lbl-error" wrapText="true" />
+
+                        <Button fx:id="btnIngresarCuenta" maxWidth="Infinity" onAction="#onIngresar" prefHeight="46.0" styleClass="btn-ingresar" text="Ingresar" />
+                    </children>
+                </VBox>
+
+            </children>
+        </VBox>
+
+    </children>
+</StackPane>
