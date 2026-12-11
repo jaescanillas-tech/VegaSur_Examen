@@ -18,9 +18,4 @@ public class NoPerecible extends Producto{
         return 20;
     }
 
-    @Override
-    public double calcularPrecioFinal() {
-        return 0;
-    }
-
 }

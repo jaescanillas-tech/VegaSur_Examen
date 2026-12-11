@@ -5,16 +5,12 @@ import iku.proyects.supermercado_vega.model.Productos.Producto;
 import java.util.List;
 
 public interface ProductoDao {
-    // Productos
 
     List<Producto> obtenerProducto() throws PersistenciaException;
 
-    void ingresarProductos() throws PersistenciaException;
+    void ingresarProducto(Producto producto) throws PersistenciaException;
 
-    void actualizarProductos() throws PersistenciaException;
+    void actualizarProducto(Producto producto) throws PersistenciaException;
 
-    void eliminarProductos() throws PersistenciaException;
-
-
-
+    void eliminarProducto(Producto producto) throws PersistenciaException;
 }

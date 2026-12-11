@@ -1,8 +1,66 @@
 
-.bar_sup {
-    -fx-background-color: #1cbbc4;
+.user_profile {
+    -fx-background-color: #A2D9E6;
+    -fx-border-color: #36ACC9;
 }
 
-.box_fondo1 {
-    -fx-background-color: #E9FBFC;
+.btn_CerrarS {
+    -fx-background-color: whites;
+    -fx-border-color: red;
+    -fx-border-width: 1px;
+}
+
+.menu_bar1 {
+    -fx-background-color: #26798E;
+    -fx-background-radius: 20;
+}
+.menu_bar2 {
+    -fx-background-color: #63CAA7;
+    -fx-background-radius: 20;
+}
+
+.barraArriba {
+    -fx-background-color: #A2D9E6;
+    -fx-border-color: #36ACC9;
+}
+
+.menu_bar3 {
+    -fx-background-color: #C7E8F0;
+    -fx-border-color: #36ACC9;
+}
+
+.sep {
+    -fx-background-color: #36ACC9;
+    -fx-border-color: #36ACC9;
+}
+
+.btn_busqueda {
+    -fx-background-color: #36ACC9;
+}
+
+.btn_busqqueda:hover {
+    -fx-background-color: #26798E;
+}
+.btn_filtro {
+    -fx-background-color: #c0c0c0;
+}
+.btn_filtro:hover {
+    -fx-background-color: #696868;
+}
+
+.btn_borrar {
+    -fx-background-color: red;
+}
+
+.btn_borrar:hover {
+    -fx-background-color: #ff4b4b;
+}
+
+.btn_agregar {
+    -fx-background-color: #2C8DA5;
+    -fx-background-radius: 10;
+}
+
+.btn_agregar:hover {
+    -fx-background-color: #257a8d;
 }

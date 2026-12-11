@@ -34,7 +34,7 @@ public abstract class Usuario {
         this.password = password;
     }
 
-    private String getPassword() {
+    public String getPassword() {
         return password;
     }
 
@@ -117,6 +117,7 @@ public abstract class Usuario {
         }
         return nomCompleto;
     }
+
 
     public abstract String getRol();
 

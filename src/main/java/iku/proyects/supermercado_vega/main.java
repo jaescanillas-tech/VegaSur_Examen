@@ -17,9 +17,10 @@ public class main {
         Producto p1 = new NoPerecible("PASCAR001", "Pasta Tallarines", "Carozzi", 2, 1200, 1000, LocalDate.now(), "Carozzi");
 
         System.out.println(caj.nombreCompleto());
-
         Inventario inv = new Inventario();
         inv.agregarProductos(p1);
+        p1.avanzarEstado();
+        p1.isDisponibleVenta();
         caj.registrarCompra(p1, 1);
 
         System.out.println(caj.generarBoleta());

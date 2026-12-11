@@ -8,9 +8,11 @@ public interface UsuarioDao {
 
     List<Usuario> obtenerUsuario() throws PersistenciaException;
 
-    void ingresarUsuario() throws PersistenciaException;
+    Usuario obtenerUsuarioPorRun(String run) throws PersistenciaException;
 
-    void actualizarUsuario() throws PersistenciaException;
+    void ingresarUsuario(Usuario usuario) throws PersistenciaException;
 
-    void eliminarUsuario() throws PersistenciaException;
+    void actualizarUsuario(Usuario usuario) throws PersistenciaException;
+
+    void eliminarUsuario(Usuario usuario) throws PersistenciaException;
 }

@@ -56,10 +56,14 @@ public abstract class Producto implements Vendible {
     }
 
     public void setStock(int stock) {
-        if (stock <= 0){
-            throw new IllegalArgumentException("El stock no puede ser 0.");
+        if (stock < 0) {
+            throw new IllegalArgumentException("El stock no puede ser negativo.");
         }
         this.stock = stock;
+    }
+
+    public void setEstado(Estado estado) {
+        this.estado = estado;
     }
 
     public void setPrecioVenta(double precioVenta) {
@@ -123,7 +127,6 @@ public abstract class Producto implements Vendible {
 
     public abstract String getTipo();
     public abstract int obtenerCapacidadMaxima();
-    public abstract double calcularPrecioFinal();
 
     public void avanzarEstado() {
         if (estado == Estado.EnBodega) {
@@ -138,6 +141,10 @@ public abstract class Producto implements Vendible {
     @Override
     public boolean isDisponibleVenta() {
         return estado == Estado.EnGondola && stock > 0;
+    }
+
+    public boolean isVencido() {
+        return false;
     }
 }
 

@@ -23,7 +23,7 @@ public class Comuna {
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.isBlank() || nombre.length() > 35) {
+        if (nombre == null || nombre.isBlank() || nombre.length() > 25) {
             throw new IllegalArgumentException("El nombre de la comuna no puede quedar vacio y debe ser de maximo 35 caracteres.");
         }
         this.nombre = nombre;

@@ -1,5 +1,6 @@
 package iku.proyects.supermercado_vega.dao;
 
+import iku.proyects.supermercado_vega.model.Productos.Estado;
 import iku.proyects.supermercado_vega.model.Productos.NoPerecible;
 import iku.proyects.supermercado_vega.model.Productos.Perecible;
 import iku.proyects.supermercado_vega.model.Productos.Producto;
@@ -9,35 +10,31 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class ProductoMapper {
-
     public Producto mapear(ResultSet rs) throws SQLException {
-        String codigo = rs.getString("Codigo");
-        String nom_prod = rs.getString("Nombre del Producto");
-        String marca = rs.getString("Marca");
-        int stock = rs.getInt("Stock");
-        LocalDate date_elab = rs.getDate("date_elab").toLocalDate();
-        int precio_compr = rs.getInt("precio_compr");
-        int precio_venta = rs.getInt("precio_venta");
-        int id_prov = rs.getInt("id_prov");
-        String nomProv = rs.getString("nom_prov");
-        int id_tipoProducto = rs.getInt("id_tipoProducto");
+        String codigo = rs.getString("codigo");
+        String nombre = rs.getString("nom_prod");
+        String marca = rs.getString("marca");
+        int stock = rs.getInt("stock");
+        double precioVenta = rs.getDouble("precio_venta");
+        double precioCompra = rs.getDouble("precio_compr");
+        LocalDate fechaElab = rs.getDate("date_elab").toLocalDate();
+        String proveedor = rs.getString("nom_prov");
+        int idTipo = rs.getInt("id_tipoProducto");
+        Estado estado = Estado.valueOf(rs.getString("estado"));
 
         Producto producto;
-
-        if (id_tipoProducto == 1) {
-            producto = new NoPerecible(
-              codigo, nom_prod, marca, stock, precio_venta, precio_compr, date_elab, nomProv
-            );
-        } else if (id_tipoProducto == 2) {
-            LocalDate date_venc = rs.getDate("date_venc").toLocalDate();
-            producto = new Perecible(
-                    codigo, nom_prod, marca, stock, precio_venta, precio_compr, date_elab, nom_prod, date_venc);
+        if (idTipo == 1) {
+            producto = new NoPerecible(codigo, nombre, marca, stock,
+                    precioVenta, precioCompra, fechaElab, proveedor);
+        } else if (idTipo == 2) {
+            LocalDate fechaVenc = rs.getDate("date_venc").toLocalDate();
+            producto = new Perecible(codigo, nombre, marca, stock,
+                    precioVenta, precioCompra, fechaElab, proveedor, fechaVenc);
         } else {
-            throw new SQLException("Solo debes ingresar 1 (No Perecible) o 2 (Perecible).");
+            throw new SQLException("Tipo de producto desconocido: " + idTipo);
         }
 
+        producto.setEstado(estado);
         return producto;
-
     }
-
 }

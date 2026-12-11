@@ -8,9 +8,10 @@ import iku.proyects.supermercado_vega.model.Users.Usuario;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+// convierte una fila de USUARIO en Administracion, Bodegero o Cajero según TIPO_USER
 public class UsuarioMapper {
 
-    public Usuario mapear(ResultSet rs) throws SQLException{
+    public Usuario mapear(ResultSet rs) throws SQLException {
         String run = rs.getString("run");
         String fNombre = rs.getString("prim_nom_user");
         String sNombre = rs.getString("seg_nom_user");
@@ -18,20 +19,16 @@ public class UsuarioMapper {
         String sApellido = rs.getString("seg_apellido_user");
         String fono = rs.getString("fono");
         String password = rs.getString("password");
-        int tipoUsuario = rs.getInt("tipo_user_id");
+        int tipo = rs.getInt("tipo_user_id");
 
-        Usuario usuario;
-
-        if (tipoUsuario == 1) {
-            usuario = new Administracion(run, fNombre,sNombre,fApellido,sApellido,fono,password,tipoUsuario);
-        } else if(tipoUsuario == 2){
-            usuario = new Bodegero(run, fNombre,sNombre,fApellido,sApellido,fono,password,tipoUsuario);
-        }else if(tipoUsuario == 3){
-            usuario = new Cajero(run, fNombre,sNombre,fApellido,sApellido,fono,password);
-        } else {
-            throw new SQLException("No se encontro este tipo de usuario: " + tipoUsuario);
+        // ids según la tabla TIPO_USER: 2 = Administracion, 3 = Bodegero, 4 = Cajero
+        if (tipo == 2) {
+            return new Administracion(run, fNombre, sNombre, fApellido, sApellido, fono, password);
+        } else if (tipo == 3) {
+            return new Bodegero(run, fNombre, sNombre, fApellido, sApellido, fono, password);
+        } else if (tipo == 4) {
+            return new Cajero(run, fNombre, sNombre, fApellido, sApellido, fono, password);
         }
-        return usuario;
+        throw new SQLException("No se encontro este tipo de usuario: " + tipo);
     }
-
 }

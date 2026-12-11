@@ -7,12 +7,17 @@ public class DetalleBoleta {
     private int cantidad;
     private double precioUnitario;
 
+    // venta nueva: toma el precio actual del producto
     public DetalleBoleta(Producto producto, int cantidad) {
-        setProducto(producto);
-        setCantidad(cantidad);
-        this.precioUnitario = producto.calcularPrecioFinal();
+        this(producto, cantidad, producto.getPrecioVenta());
     }
 
+    // carga desde la base de datos: usa el precio guardado en la boleta
+    public DetalleBoleta(Producto producto, int cantidad, double precioUnitario) {
+        setProducto(producto);
+        setCantidad(cantidad);
+        this.precioUnitario = precioUnitario;
+    }
 
     public Producto getProducto() {
         return producto;
@@ -43,5 +48,4 @@ public class DetalleBoleta {
     public double subtotal() {
         return precioUnitario * cantidad;
     }
-
 }

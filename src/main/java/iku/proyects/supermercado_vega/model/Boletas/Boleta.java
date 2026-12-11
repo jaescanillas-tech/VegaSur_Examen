@@ -1,6 +1,5 @@
 package iku.proyects.supermercado_vega.model.Boletas;
 
-import iku.proyects.supermercado_vega.model.Users.Cajero;
 import iku.proyects.supermercado_vega.model.Users.Usuario;
 
 import java.time.LocalDate;
@@ -14,7 +13,6 @@ public class Boleta {
     private String rutEmpresa;
     private Usuario usuarioCaja;
     private double monto_neto;
-    private double iva;
     private double total;
     private List<DetalleBoleta> detalles = new ArrayList<>();
 
@@ -26,7 +24,6 @@ public class Boleta {
 
         this.nombreEmpresa = "Super Vega";
         this.rutEmpresa = "76.543.210-3";
-        this.iva = 0.19;
     }
 
     public int getId() {
@@ -76,14 +73,6 @@ public class Boleta {
         this.monto_neto = monto_neto;
     }
 
-    public double getIva() {
-        return iva;
-    }
-
-    public void setIva(double iva) {
-        this.iva = iva;
-    }
-
     public double getTotal() {
         return total;
     }
@@ -94,6 +83,10 @@ public class Boleta {
 
     public void agregarDetalle(DetalleBoleta detalle) {
         detalles.add(detalle);
+    }
+
+    public List<DetalleBoleta> getDetalles() {
+        return detalles;
     }
 
 }

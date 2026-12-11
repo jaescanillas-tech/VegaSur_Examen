@@ -1,54 +1,242 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.*?>
+<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="900.0" prefHeight="650.0" prefWidth="1000.0" styleClass="box_fondo1" stylesheets="@css/bodegaStyle.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" styleClass="menu_bar3" stylesheets="@css/bodegaStyle.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iku.proyects.supermercado_vega.controller.BodegaController">
    <children>
-      <HBox prefHeight="40.0" prefWidth="700.0" styleClass="bar_sup" stylesheets="@css/bodegaStyle.css" />
-      <Label prefHeight="30.0" prefWidth="110.0" text="Super Vega">
-         <font>
-            <Font size="20.0" />
-         </font>
-         <VBox.margin>
-            <Insets left="20.0" top="20.0" />
-         </VBox.margin>
-      </Label>
-      <Label text="Sistema bodega">
-         <font>
-            <Font size="14.0" />
-         </font>
-         <VBox.margin>
-            <Insets left="25.0" top="5.0" />
-         </VBox.margin>
-      </Label>
-      <HBox prefHeight="304.0" prefWidth="700.0">
+      <HBox nodeOrientation="RIGHT_TO_LEFT" prefHeight="70.0" prefWidth="1000.0" styleClass="barraArriba" stylesheets="@css/bodegaStyle.css">
          <children>
-            <VBox prefHeight="304.0" prefWidth="324.0">
+            <AnchorPane prefHeight="0.0" prefWidth="200.0" styleClass="user_profile" stylesheets="@css/bodegaStyle.css">
                <children>
-                  <Label text="Codigo" />
-                  <Label text="Nombre" />
-                  <Label text="Marca" />
-                  <Label text="Cantidad" />
-                  <Label text="Fecha Elaboracion" />
-                  <HBox prefHeight="27.0" prefWidth="180.0">
-                     <children>
-                        <Label text="Tipo Producto" />
-                        <ChoiceBox fx:id="tipoProducto" prefWidth="150.0" />
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-            <TableView prefHeight="200.0" prefWidth="200.0">
-              <columns>
-                <TableColumn prefWidth="75.0" text="C1" />
-                <TableColumn prefWidth="75.0" text="C2" />
-                  <TableColumn prefWidth="75.0" text="Column X" />
-              </columns>
-            </TableView>
+                  <Label fx:id="user_name" alignment="TOP_CENTER" layoutX="51.0" layoutY="14.0" prefHeight="0.0" prefWidth="100.0" text="Usuario" textAlignment="CENTER">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Button fx:id="cerrar_seccion_B" layoutX="48.0" layoutY="35.0" mnemonicParsing="false" prefHeight="27.0" prefWidth="100.0" styleClass="btn_CerrarS" stylesheets="@css/bodegaStyle.css" text="Cerrar Seccion">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor></Button>
+               </children></AnchorPane>
          </children>
       </HBox>
+      <VBox layoutY="-2.0" prefHeight="650.0" prefWidth="250.0" styleClass="menu_bar1" stylesheets="@css/bodegaStyle.css">
+         <children>
+            <VBox alignment="CENTER" prefHeight="87.0" prefWidth="250.0" styleClass="menu_bar2" stylesheets="@css/bodegaStyle.css">
+               <children>
+                  <Label text="Super Vega">
+                     <font>
+                        <Font size="27.0" />
+                     </font></Label>
+               </children></VBox>
+            <Button fx:id="btn_agregarProducto" mnemonicParsing="false" onAction="#onMostrarFormulario" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Agregar Producto" textAlignment="CENTER" textFill="WHITE">
+               <font>
+                  <Font size="26.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="5.0" top="100.0" />
+               </VBox.margin>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+         </children></VBox>
+      <TableView fx:id="tabla" layoutX="279.0" layoutY="164.0" prefHeight="411.0" prefWidth="707.0">
+        <columns>
+          <TableColumn fx:id="colCodigo" text="Codigo" />
+          <TableColumn fx:id="colNombre" prefWidth="210.0" text="Nombre" />
+            <TableColumn fx:id="colMarca" prefWidth="90.0" text="Marca" />
+            <TableColumn fx:id="colProveedor" prefWidth="75.0" text="Proveedor" />
+            <TableColumn fx:id="colVence" prefWidth="73.79998779296875" text="Vence" />
+            <TableColumn fx:id="colEstado" prefWidth="71.79998779296875" text="Estado" />
+            <TableColumn fx:id="conStockEstado" prefWidth="104.0" text="Estado Stock" />
+        </columns>
+      </TableView>
+      <AnchorPane layoutX="279.0" layoutY="576.0" prefHeight="70.0" prefWidth="699.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="707.0">
+               <children>
+                  <Label prefHeight="22.0" prefWidth="194.0" text="Niveles de almacenamiento">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Label text="Alto">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1cbbc4" height="32.0" stroke="BLACK" strokeType="INSIDE" width="34.0">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </Rectangle>
+                  <Label layoutX="10.0" layoutY="36.0" text="Medio">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4fd190" height="32.0" layoutX="144.0" layoutY="29.0" stroke="BLACK" strokeType="INSIDE" width="34.0">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </Rectangle>
+                  <Label layoutX="178.0" layoutY="36.0" text="bajo">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ffb762" height="32.0" layoutX="312.0" layoutY="29.0" stroke="BLACK" strokeType="INSIDE" width="34.0">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </Rectangle>
+                  <Label layoutX="346.0" layoutY="36.0" text="Agotado">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ff9459" height="32.0" layoutX="480.0" layoutY="29.0" stroke="BLACK" strokeType="INSIDE" width="34.0">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </Rectangle>
+               </children>
+            </HBox>
+         </children></AnchorPane>
+      <AnchorPane layoutX="280.0" layoutY="87.0" prefHeight="70.0" prefWidth="707.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="707.0">
+               <children>
+                  <Label text="Inventario">
+                     <font>
+                        <Font size="21.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Button fx:id="btn_Busqueda" mnemonicParsing="false" styleClass="btn_busqueda" stylesheets="@css/bodegaStyle.css" text="Busqueda" textFill="WHITE">
+                     <HBox.margin>
+                        <Insets left="50.0" />
+                     </HBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor></Button>
+                  <TextField fx:id="busqueda_prod" prefHeight="26.0" prefWidth="269.0" promptText="busqueda...">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor></TextField>
+                  <Button fx:id="btn_Filtro" mnemonicParsing="false" styleClass="btn_filtro" stylesheets="@css/bodegaStyle.css" text="Filtro">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="btn_BorrarFiltro" layoutX="532.0" layoutY="32.0" mnemonicParsing="false" styleClass="btn_borrar" stylesheets="@css/bodegaStyle.css" text="Borrar">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="venProd" layoutX="251.0" layoutY="70.0" prefHeight="584.0" prefWidth="749.0" styleClass="user_profile" stylesheets="@css/bodegaStyle.css" visible="false">
+         <children>
+            <Button fx:id="btn_Agregar" layoutX="574.0" layoutY="463.0" mnemonicParsing="false" onAction="#onAgregar" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Agregar" textFill="WHITE" />
+            <Label alignment="CENTER" layoutX="249.0" layoutY="14.0" prefHeight="40.0" prefWidth="250.0" text="Agregar Producto">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Label>
+            <Label layoutX="62.0" layoutY="93.0" text="Codigo">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label layoutX="59.0" layoutY="126.0" text="Nombre">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label layoutX="64.0" layoutY="159.0" text="Marca">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label layoutX="67.0" layoutY="187.0" text="Stock">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label layoutX="45.0" layoutY="218.0" text="Precio Venta">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label layoutX="38.0" layoutY="249.0" text="Precio Compra">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label layoutX="53.0" layoutY="282.0" text="Proveedor">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label fx:id="lblEstado" layoutX="375.0" layoutY="93.0" prefHeight="20.0" prefWidth="49.0" text="Estado">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label layoutX="29.0" layoutY="353.0" text="Fecha Elaboración">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <Label fx:id="lblVencimiento" layoutX="29.0" layoutY="389.0" text="Fecha Vencimiento">
+               <font>
+                  <Font size="14.0" />
+               </font></Label>
+            <TextField fx:id="codigo" layoutX="159.0" layoutY="90.0" promptText="AAABBB123" />
+            <TextField fx:id="nom_prod" layoutX="159.0" layoutY="123.0" />
+            <TextField fx:id="marca" layoutX="159.0" layoutY="156.0" />
+            <TextField fx:id="precioV" layoutX="159.0" layoutY="215.0" />
+            <TextField fx:id="precioC" layoutX="159.0" layoutY="246.0" />
+            <DatePicker fx:id="fech_elab" layoutX="158.0" layoutY="350.0" prefHeight="26.0" prefWidth="150.0" />
+            <DatePicker fx:id="fech_venc" layoutX="161.0" layoutY="386.0" prefHeight="26.0" prefWidth="150.0" />
+            <ChoiceBox fx:id="tipoProd" layoutX="161.0" layoutY="315.0" prefWidth="150.0" />
+            <Spinner fx:id="stock" layoutX="158.0" layoutY="184.0" />
+            <ChoiceBox fx:id="estados" layoutX="424.0" layoutY="90.0" prefWidth="150.0" />
+            <Button fx:id="btn_Modificar" layoutX="449.0" layoutY="463.0" mnemonicParsing="false" onAction="#onModificar" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Modificar" textFill="WHITE" />
+            <Button fx:id="btn_Eliminar" layoutX="324.0" layoutY="463.0" mnemonicParsing="false" onAction="#onEliminar" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Eliminar" textFill="WHITE" />
+            <Label layoutX="41.0" layoutY="318.0" text="Tipo Producto">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <ChoiceBox fx:id="proveedores" layoutX="161.0" layoutY="279.0" prefWidth="150.0" />
+         </children>
+      </AnchorPane>
    </children>
-</VBox>
+</AnchorPane>

@@ -1,6 +1,7 @@
 package iku.proyects.supermercado_vega.model.Productos;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class Perecible extends Producto {
     private LocalDate fechaVencimiento;
@@ -28,11 +29,11 @@ public class Perecible extends Producto {
 
     @Override
     public int obtenerCapacidadMaxima() {
-        return 0;
+        return 20;
     }
 
     @Override
-    public double calcularPrecioFinal() {
-        return 0;
+    public boolean isVencido() {
+        return LocalDate.now().isAfter(fechaVencimiento);
     }
 }

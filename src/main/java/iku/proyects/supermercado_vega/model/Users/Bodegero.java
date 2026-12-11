@@ -26,6 +26,9 @@ public class Bodegero extends Usuario {
         if (producto.getEstado() != Estado.EnBodega) {
             throw new IllegalArgumentException("Solo se puede pasar a góndola un producto que está en bodega.");
         }
+        if (producto.isVencido()) {
+            throw new IllegalArgumentException("No se puede pasar a gongola un producto vencido.");
+        }
         producto.avanzarEstado();
     }
 
