@@ -1,0 +1,73 @@
+.banda-menta {
+    -fx-background-color: #63CAA7;
+}
+
+.banda-azul {
+    -fx-background-color: #26798E;
+}
+
+.tarjeta-login {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-padding: 32 36 32 36;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 24, 0, 0, 8);
+}
+
+.logo-texto-login {
+    -fx-text-fill: #26798E;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.logo-slogan {
+    -fx-text-fill: #63CAA7;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.titulo-login {
+    -fx-text-fill: #26798E;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0 0 0;
+}
+
+.etiqueta-campo {
+    -fx-text-fill: #26798E;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.campo-login {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #63CAA7;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-font-size: 15px;
+    -fx-text-fill: #26798E;
+    -fx-padding: 8 12 8 12;
+}
+
+.campo-login:focused {
+    -fx-border-color: #26798E;
+}
+
+.lbl-error {
+    -fx-text-fill: #C0392B;
+    -fx-font-size: 13px;
+}
+
+.btn-ingresar {
+    -fx-background-color: #FFC172;
+    -fx-text-fill: #26798E;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.btn-ingresar:hover {
+    -fx-background-color: #FFE3B3;
+}
+

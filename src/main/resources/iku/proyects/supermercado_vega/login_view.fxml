@@ -42,7 +42,7 @@
                         <TextField fx:id="textRUN" maxWidth="Infinity" prefHeight="40.0" promptText="12345678K" styleClass="campo-login" />
 
                         <Label fx:id="labelIngresoContrasenia" styleClass="etiqueta-campo" text="Ingrese su contraseña:" />
-                        <PasswordField fx:id="textContrasenia" maxWidth="Infinity" prefHeight="40.0" styleClass="campo-login" />
+                        <PasswordField fx:id="textContrasenia" maxWidth="Infinity" prefHeight="40.0" promptText="Contrasena" styleClass="campo-login" />
 
                         <Label fx:id="labelError" maxWidth="Infinity" styleClass="lbl-error" wrapText="true" />
 
