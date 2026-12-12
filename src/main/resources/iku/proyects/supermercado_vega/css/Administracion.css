@@ -1,0 +1,168 @@
+
+.fondo_Principal {
+    -fx-background-color: #C7E8F0;
+    -fx-background-radius: 5;
+}
+
+.menu_logo {
+    -fx-background-color: #63CAA2;
+    -fx-background-radius: 15;
+    -fx-alignment: center;
+}
+
+.menu_logoFont {
+    -fx-font-size: 27px;
+}
+
+.menu_barra {
+    -fx-background-color: #26798E;
+    -fx-background-radius: 15;
+    -fx-alignment: top-Center;
+}
+
+.font_menuBar {
+    -fx-font-size: 18px;
+    -fx-text-fill: white;
+    -fx-alignment: center;
+}
+
+.btn_AgregarProv {
+    -fx-background-color: #2C8DA5;
+    -fx-background-radius: 5;
+    -fx-padding: 10 75 10 75;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.btn_AgregarProv:hover {
+    -fx-background-color: #2f97b0;
+}
+
+.btn_CrearUser {
+    -fx-background-color: #2C8DA5;
+    -fx-background-radius: 5;
+    -fx-padding: 10 79 10 79;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.btn_CrearUser:hover {
+    -fx-background-color: #2f97b0;
+}
+
+.userProfile {
+    -fx-background-color: #2C8DA5;
+    -fx-background-radius: 5;
+}
+
+.nombreUser {
+    -fx-text-fill: white;
+    -fx-alignment: center;
+}
+
+.btn_CerrarUser {
+    -fx-background-color: #FFC172;
+}
+.btn_CerrarUser:hover {
+    -fx-background-color: #FFE3B3;
+}
+
+.ventasHoy {
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-pref-width: 135;
+}
+
+.TotalVendido{
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-pref-width: 135;
+}
+
+.productosTotales{
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-pref-width: 135;
+}
+
+.ProductosVendidos{
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-pref-width: 135;
+}
+
+.TotalidadProd {
+    -fx-background-color: white;
+    -fx-pref-width:  290;
+    -fx-background-radius: 5;
+}
+
+.ventasxdias {
+    -fx-background-color: white;
+    -fx-pref-width: 290;
+    -fx-background-radius: 5;
+}
+
+.ProductosMasVendidos {
+    -fx-background-color: white;
+    -fx-pref-width: 600;
+    -fx-pref-height: 300;
+    -fx-background-radius: 5;
+}
+
+.listaProd{
+    -fx-background-color: white;
+}
+
+.font_ProdMas {
+    -fx-font-size: 18px;
+    -fx-text-fill: black;
+}
+
+.boxExtra {
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-pref-width: 135;
+}
+
+.colorVent {
+    -fx-background-color: green;
+    -fx-background-radius: 360;
+}
+
+.colortotalVent {
+    -fx-background-color: #1A66CC;
+    -fx-background-radius: 360;
+}
+
+.colorTotalVendidoMensual {
+    -fx-background-color: #F4A261;
+    -fx-background-radius: 360;
+}
+
+.TotalPromedioSemanal{
+    -fx-background-color: #935eff;
+    -fx-background-radius: 360;
+}
+
+.totalvenProdhoy{
+    -fx-background-color: #FF7E70;
+    -fx-background-radius: 360;
+}
+
+.prodSemVend {
+    -fx-background-color: #FFB703;
+    -fx-background-radius: 360;
+}
+
+.fondInfo {
+    -fx-alignment: center;
+}
+
+.barraTabla {
+    -fx-background-color: #e3e3e3;
+}
+
+.menuProveedor {
+    -fx-background-color: #C7E8F0;
+}

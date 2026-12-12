@@ -4,7 +4,7 @@
 
 <BorderPane prefHeight="650.0" prefWidth="1000.0" styleClass="fondo" stylesheets="@css/cajaStyle.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iku.proyects.supermercado_vega.controller.CajaController">
     <left>
-        <VBox fx:id="vbox2" prefWidth="230.0" styleClass="sidebar">
+        <VBox fx:id="vbox2" prefWidth="250.0" styleClass="sidebar">
             <children>
                 <VBox fx:id="vbox3" alignment="CENTER" spacing="4.0" styleClass="logo-caja">
                     <children>
@@ -12,12 +12,21 @@
                         <Label fx:id="labelPuntoVenta" styleClass="logo-sub" text="Punto de venta" />
                     </children>
                 </VBox>
-                <Button maxWidth="Infinity" onAction="#onInicio" styleClass="menu-item" text="Inicio" />
-                <Button maxWidth="Infinity" onAction="#onInventario" styleClass="menu-item" text="Inventario" />
-                <Button maxWidth="Infinity" onAction="#onCaja" styleClass="sidebar-activo" text="Caja" />
-                <Button maxWidth="Infinity" onAction="#onHistorialDeVentas" styleClass="menu-item" text="Historial de Ventas" />
-                <Button maxWidth="Infinity" onAction="#onAdministracion" styleClass="menu-item" text="Administración" />
-                <Button maxWidth="Infinity" onAction="#onAjustes" styleClass="menu-item" text="Ajustes" />
+                <Button fx:id="btnInicio" maxWidth="Infinity" onAction="#onInicio" styleClass="menu-item" text="Inicio" />
+                <Button fx:id="btnInventario" maxWidth="Infinity" onAction="#onInventario" styleClass="menu-item" text="Inventario" />
+                <Button fx:id="btnCaja" maxWidth="Infinity" onAction="#onCaja" styleClass="sidebar-activo" text="Caja" />
+                <Button fx:id="btnHistorial" maxWidth="Infinity" onAction="#onHistorialDeVentas" styleClass="menu-item" text="Historial de Ventas" />
+                <Button fx:id="btnAdministracion" maxWidth="Infinity" onAction="#onAdministracion" styleClass="menu-item" text="Administración" />
+                <Button fx:id="btnAjustes" maxWidth="Infinity" onAction="#onAjustes" styleClass="menu-item" text="Ajustes" />
+
+                <!-- Bloque de usuario al final de la barra lateral -->
+                <Region VBox.vgrow="ALWAYS" />
+                <VBox fx:id="vboxUsuario" alignment="CENTER" spacing="6.0" styleClass="usuario-sidebar">
+                    <children>
+                        <Label fx:id="labelNombreUser" styleClass="usuario" text="Cajero" />
+                        <Button fx:id="btnCerrarSesion" maxWidth="Infinity" onAction="#onCerrarSesion" styleClass="btn-cerrar-sesion" text="Cerrar Sesión" />
+                    </children>
+                </VBox>
             </children>
         </VBox>
     </left>
@@ -38,6 +47,7 @@
     </top>
 
     <center>
+        <StackPane>
         <HBox fx:id="hbox2" spacing="20.0" styleClass="zona-central">
             <children>
 
@@ -46,8 +56,8 @@
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <children>
-                                <TextField fx:id="textBuscar" prefHeight="36.0" promptText="Buscar producto por nombre, código o SKU" styleClass="campo" HBox.hgrow="ALWAYS" />
-                                <Button onAction="#onEscanear" prefHeight="36.0" prefWidth="150.0" styleClass="btn-escanear" text="+ Escanear Código" />
+                                <TextField fx:id="textBuscar" prefHeight="36.0" promptText="Buscar por código o nombre" styleClass="campo" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnBuscar" onAction="#onBuscar" prefHeight="36.0" prefWidth="170.0" styleClass="btn-escanear" text="Buscar inventario" />
                             </children>
                         </HBox>
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -63,7 +73,6 @@
                                 <TableColumn fx:id="tableCantidad" prefWidth="90.0" text="Cantidad" />
                                 <TableColumn fx:id="tablePrecioUnitario" prefWidth="80.0" text="Precio unit." />
                                 <TableColumn fx:id="tableSubtotal" prefWidth="80.0" text="Subtotal" />
-                                <TableColumn prefWidth="40.0" text="" />
                             </columns>
                             <placeholder>
                                 <Label text="Aún no hay productos en la venta" />
@@ -72,6 +81,7 @@
                     </children>
                 </VBox>
 
+                <!-- PANEL DERECHO: resumen y pago -->
                 <VBox prefWidth="290.0" spacing="12.0" styleClass="tarjeta">
                     <children>
                         <Label fx:id="textResumenPago" styleClass="seccion" text="Resumen de pago" />
@@ -89,7 +99,7 @@
                                 <Label fx:id="textIVA" text="IVA:" />
                                 <Label styleClass="chip" text="19%" />
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Label styleClass="descuento-monto" text="\$0.00" />
+                                <Label fx:id="lblIva" styleClass="descuento-monto" text="\$0.00" />
                             </children>
                         </HBox>
 
@@ -99,13 +109,13 @@
                         <Label fx:id="lblTotal" styleClass="total-monto" text="\$0.00" />
 
                         <Label fx:id="textMetodoPago" styleClass="seccion-pequena" text="Método de pago" />
-                        <Button maxWidth="Infinity" onAction="#onEfectivo" prefHeight="50.0" styleClass="btn-verde" text="Efectivo" />
-                        <Button maxWidth="Infinity" onAction="#onTarjeta" prefHeight="50.0" styleClass="btn-pago" text="Tarjeta" />
-                        <Button maxWidth="Infinity" onAction="#onTransferencia" prefHeight="50.0" styleClass="btn-pago" text="Transferencia" />
+                        <Button fx:id="btnEfectivo" maxWidth="Infinity" onAction="#onEfectivo" prefHeight="50.0" styleClass="btn-verde" text="Efectivo" />
+                        <Button fx:id="btnTarjeta" maxWidth="Infinity" onAction="#onTarjeta" prefHeight="50.0" styleClass="btn-pago" text="Tarjeta" />
+                        <Button fx:id="btnTransferencia" maxWidth="Infinity" onAction="#onTransferencia" prefHeight="50.0" styleClass="btn-pago" text="Transferencia" />
 
                         <HBox spacing="10.0">
                             <children>
-                                <Button onAction="#onCancelarVenta" prefHeight="40.0" prefWidth="110.0" styleClass="btn-cancelar" text="Cancelar" />
+                                <Button fx:id="btnCancelarVenta" onAction="#onCancelarVenta" prefHeight="40.0" prefWidth="110.0" styleClass="btn-cancelar" text="Cancelar" />
                                 <Button fx:id="btnFinalizar" maxWidth="Infinity" onAction="#onFinalizarVenta" prefHeight="40.0" styleClass="btn-verde" text="Finalizar" HBox.hgrow="ALWAYS" />
                             </children>
                         </HBox>
@@ -114,6 +124,54 @@
 
             </children>
         </HBox>
+        <AnchorPane fx:id="panelInventarioVenta" styleClass="panel-inventario-venta" visible="false" managed="false">
+            <children>
+                <VBox spacing="12.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="20.0"
+                      AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="16.0">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <children>
+                                <VBox spacing="3.0">
+                                    <children>
+                                        <Label styleClass="titulo" text="Inventario en góndola" />
+                                        <Label styleClass="subtitulo" text="Selecciona un producto disponible para agregarlo a la venta" />
+                                    </children>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button onAction="#onCerrarInventario" styleClass="btn-cerrar-inventario" text="Volver a caja" />
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <children>
+                                <TextField fx:id="filtroInventario" promptText="Filtrar por código, nombre o marca"
+                                           styleClass="campo" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="labelCantidadInventario" styleClass="chip" text="Productos disponibles" />
+                            </children>
+                        </HBox>
+                        <TableView fx:id="tablaInventarioVenta" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCodigoInventario" prefWidth="130.0" text="Código" />
+                                <TableColumn fx:id="colNombreInventario" prefWidth="230.0" text="Producto" />
+                                <TableColumn fx:id="colMarcaInventario" prefWidth="160.0" text="Marca" />
+                                <TableColumn fx:id="colStockInventario" prefWidth="110.0" text="Stock" />
+                                <TableColumn fx:id="colPrecioInventario" prefWidth="150.0" text="Precio" />
+                            </columns>
+                            <placeholder>
+                                <Label text="No hay productos disponibles en góndola" />
+                            </placeholder>
+                        </TableView>
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <children>
+                                <Label text="También puedes hacer doble clic en un producto." />
+                                <Button onAction="#agregarProductoSeleccionado" styleClass="btn-verde"
+                                        text="Agregar a la venta" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+        </StackPane>
     </center>
 
 </BorderPane>

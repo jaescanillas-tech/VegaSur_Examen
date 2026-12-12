@@ -8,40 +8,22 @@ import iku.proyects.supermercado_vega.model.Productos.Estado;
 import iku.proyects.supermercado_vega.model.Productos.NoPerecible;
 import iku.proyects.supermercado_vega.model.Productos.Perecible;
 import iku.proyects.supermercado_vega.model.Productos.Producto;
+import iku.proyects.supermercado_vega.model.Users.Usuario;
 import iku.proyects.supermercado_vega.model.proveedor.Proveedor;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.util.StringConverter;
 
+import javafx.event.ActionEvent;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/*
- * ESTRUCTURA:
- * - Campos: son los fx:id del FXML.
- * - initialize(): prepara columnas y menús, y carga la tabla desde la base.
- * - Búsqueda: filtrar() busca por código, nombre o marca. onBuscar, onBorrarFiltro y onFiltro.
- * - Modos: modoAgregar() y modoModificar() muestran u ocultan botones y campos.
- * - Tipo de producto (tipoProd): decide si se muestra la fecha de vencimiento.
- * - Botones del formulario: onMostrarFormulario, onAgregar, onModificar, onEliminar, onLimpiar.
- * - crearDesdeFormulario(): lee el formulario y crea un Perecible o un NoPerecible.
- */
 public class BodegaController {
     // colores paleta: #1cbbc4 #4fd190 #ffb762 #ff9459
 
@@ -49,6 +31,8 @@ public class BodegaController {
     private final ProveedorDao proveedorDao = new SQLSupermercadoDAO();
 
     private boolean esPerecible = false;
+
+    private Usuario usuario;
 
     @FXML private Button btn_agregarProducto;
     @FXML private Button btn_Agregar;
@@ -80,6 +64,7 @@ public class BodegaController {
     @FXML private TableColumn<Producto, LocalDate> colVence;
     @FXML private TableColumn<Producto, String> colEstado;
     @FXML private TableColumn<Producto, Integer> conStockEstado;
+    @FXML private Label username;
 
     @FXML
     public void initialize() {
@@ -90,6 +75,43 @@ public class BodegaController {
         colVence.setCellValueFactory(d -> new SimpleObjectProperty<>(vencimientoDe(d.getValue())));
         colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado().name()));
         conStockEstado.setCellValueFactory(d -> new SimpleObjectProperty<>(d.getValue().getStock()));
+        conStockEstado.setCellFactory(column -> new TableCell<>() {
+            private final Label indicador = new Label();
+
+            {
+                indicador.getStyleClass().add("stock-indicador");
+                setStyle("-fx-alignment: CENTER;");
+            }
+
+            @Override
+            protected void updateItem(Integer cantidad, boolean empty) {
+                super.updateItem(cantidad, empty);
+                if (empty || cantidad == null) {
+                    setGraphic(null);
+                    return;
+                }
+
+                String nivel;
+                String texto;
+                if (cantidad == 0) {
+                    nivel = "stock-agotado";
+                    texto = "Agotado · 0";
+                } else if (cantidad <= 20) {
+                    nivel = "stock-bajo";
+                    texto = "Bajo · " + cantidad;
+                } else if (cantidad <= 80) {
+                    nivel = "stock-medio";
+                    texto = "Medio · " + cantidad;
+                } else {
+                    nivel = "stock-alto";
+                    texto = "Alto · " + cantidad;
+                }
+
+                indicador.getStyleClass().setAll("stock-indicador", nivel);
+                indicador.setText(texto);
+                setGraphic(indicador);
+            }
+        });
 
         tipoProd.setItems(FXCollections.observableArrayList("No Perecible", "Perecible"));
         tipoProd.setOnAction(e -> mostrarVencimiento("Perecible".equals(tipoProd.getValue())));
@@ -133,6 +155,13 @@ public class BodegaController {
         recargar();
     }
 
+    // Guarda el usuario que inició sesión
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+        username.setText(usuario.nombreCompleto());
+    }
+
     // ===== búsqueda =====
 
     @FXML
@@ -144,6 +173,12 @@ public class BodegaController {
     private void onBorrarFiltro() {
         busqueda_prod.clear();
         recargar();
+    }
+
+    // cerrar seccion
+    @FXML
+    private void onCerrarSesion(ActionEvent event) {
+        LoginController.cerrarSesion((Node) event.getSource());
     }
 
     @FXML
@@ -391,4 +426,5 @@ public class BodegaController {
         aviso.setHeaderText(null);
         aviso.showAndWait();
     }
+
 }

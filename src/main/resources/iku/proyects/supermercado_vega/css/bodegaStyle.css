@@ -1,13 +1,11 @@
 
 .user_profile {
-    -fx-background-color: #A2D9E6;
-    -fx-border-color: #36ACC9;
+    -fx-background-color: #26798E;
+    -fx-border-color: #194F5D;
 }
 
 .btn_CerrarS {
     -fx-background-color: whites;
-    -fx-border-color: red;
-    -fx-border-width: 1px;
 }
 
 .menu_bar1 {
@@ -39,7 +37,7 @@
 }
 
 .btn_busqqueda:hover {
-    -fx-background-color: #26798E;
+    -fx-background-color: #2f97b0;
 }
 .btn_filtro {
     -fx-background-color: #c0c0c0;
@@ -62,5 +60,32 @@
 }
 
 .btn_agregar:hover {
-    -fx-background-color: #257a8d;
+    -fx-background-color: #2f97b0;
+}
+
+.agregarProd {
+    -fx-background-color: #C7E8F0;
+}
+
+.stock-indicador {
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.stock-agotado,
+.stock-bajo {
+    -fx-background-color: #F8D7DA;
+    -fx-text-fill: #842029;
+}
+
+.stock-medio {
+    -fx-background-color: #FFF3CD;
+    -fx-text-fill: #664D03;
+}
+
+.stock-alto {
+    -fx-background-color: #D1E7DD;
+    -fx-text-fill: #0F5132;
 }

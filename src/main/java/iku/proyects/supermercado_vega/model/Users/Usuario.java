@@ -65,11 +65,15 @@ public abstract class Usuario {
     }
 
     public void setsNombre(String sNombre) {
-        if (sNombre.length() >= 20 || sNombre.isBlank()) {
-        throw new IllegalArgumentException("Tu nombre solo debe contener letras, sin simbolos ni numeros.");
-    }
+        if (sNombre == null || sNombre.isBlank()) {
+            this.sNombre = null;
+            return;
+        }
+        if (sNombre.length() > 20) {
+            throw new IllegalArgumentException("El segundo nombre no puede superar 20 caracteres.");
+        }
         this.sNombre = sNombre;
-}
+    }
 
     public String getfApellido() {
         return fApellido;
@@ -87,8 +91,12 @@ public abstract class Usuario {
     }
 
     public void setsApellido(String sApellido) {
-        if (sApellido.length() >= 20 || sApellido.isBlank()) {
-            throw new IllegalArgumentException("Tu apellido solo debe contener letras, sin simbolos ni numeros.");
+        if (sApellido == null || sApellido.isBlank()) {
+            this.sApellido = null;
+            return;
+        }
+        if (sApellido.length() > 20) {
+            throw new IllegalArgumentException("El segundo apellido no puede superar 20 caracteres.");
         }
         this.sApellido = sApellido;
     }

@@ -9,6 +9,8 @@ import iku.proyects.supermercado_vega.model.Users.Administracion;
 import iku.proyects.supermercado_vega.model.Users.Bodegero;
 import iku.proyects.supermercado_vega.model.Users.Cajero;
 import iku.proyects.supermercado_vega.model.Users.Usuario;
+import iku.proyects.supermercado_vega.model.proveedor.Ciudad;
+import iku.proyects.supermercado_vega.model.proveedor.Comuna;
 import iku.proyects.supermercado_vega.model.proveedor.Proveedor;
 
 import java.sql.Connection;
@@ -20,8 +22,8 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
-// Aquí están todas las consultas SQL. Implementa los 4 DAOs del proyecto.
-public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao, BoletaDao {
+// Aquí están todas las consultas SQL. Implementa los DAOs del proyecto.
+public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao, BoletaDao, ComunaDao {
 
     // ===== PRODUCTO =====
     private static final String SELECT_PRODUCTO = """
@@ -57,6 +59,13 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
             JOIN CIUDAD ci ON ci.id_ciud = c.id_ciud
             """;
 
+    private static final String SELECT_COMUNA = """
+            SELECT c.id_com, c.nom_com, ci.id_ciud, ci.nom_ciud
+            FROM COMUNA c
+            JOIN CIUDAD ci ON ci.id_ciud = c.id_ciud
+            ORDER BY ci.nom_ciud, c.nom_com
+            """;
+
     private static final String INSERT_PROVEEDOR = "INSERT INTO PROVEEDOR (nom_prov, id_comuna) VALUES (?, ?)";
     private static final String UPDATE_PROVEEDOR = "UPDATE PROVEEDOR SET nom_prov = ?, id_comuna = ? WHERE id_prov = ?";
     private static final String DELETE_PROVEEDOR = "DELETE FROM PROVEEDOR WHERE id_prov = ?";
@@ -64,15 +73,13 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
     // ===== USUARIO =====
     private static final String SELECT_USUARIO = """
             SELECT u.run, u.prim_nom_user, u.seg_nom_user, u.prim_apellido_user,
-                   u.seg_apellido_user, u.fono, u.password, ut.tipo_user_id
+                   u.seg_apellido_user, u.fono, u.password, tu.nom_tipo_user AS tipo_user_nombre
             FROM USUARIO u
-            JOIN UsuarioTipo ut ON ut.run_user = u.run
+            JOIN TIPO_USER tu ON tu.id_user = u.tipo_user
             """;
 
-    private static final String INSERT_USUARIO = "INSERT INTO USUARIO (run, prim_nom_user, seg_nom_user, prim_apellido_user, seg_apellido_user, password, fono) VALUES (?, ?, ?, ?, ?, ?, ?)";
-    private static final String INSERT_USUARIO_TIPO = "INSERT INTO UsuarioTipo (run_user, tipo_user_id) VALUES (?, ?)";
-    private static final String UPDATE_USUARIO = "UPDATE USUARIO SET prim_nom_user = ?, seg_nom_user = ?, prim_apellido_user = ?, seg_apellido_user = ?, password = ?, fono = ? WHERE run = ?";
-    private static final String DELETE_USUARIO_TIPO = "DELETE FROM UsuarioTipo WHERE run_user = ?";
+    private static final String INSERT_USUARIO = "INSERT INTO USUARIO (run, prim_nom_user, seg_nom_user, prim_apellido_user, seg_apellido_user, password, fono, tipo_user) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    private static final String UPDATE_USUARIO = "UPDATE USUARIO SET prim_nom_user = ?, seg_nom_user = ?, prim_apellido_user = ?, seg_apellido_user = ?, password = ?, fono = ?, tipo_user = ? WHERE run = ?";
     private static final String DELETE_USUARIO = "DELETE FROM USUARIO WHERE run = ?";
 
     // ===== BOLETA =====
@@ -159,7 +166,7 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
         }
     }
 
-    // 1 = No Perecible, 2 = Perecible (tabla TIPO_PRODUCTO)
+    // 1 = No Perecible   -   2 = Perecible (tabla TIPO_PRODUCTO)
     private int tipoProductoId(Producto p) {
         return p instanceof Perecible ? 2 : 1;
     }
@@ -226,6 +233,27 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
         }
     }
 
+    // ================= COMUNA =================
+
+    @Override
+    public List<Comuna> obtenerComunas() throws PersistenciaException {
+        List<Comuna> comunas = new ArrayList<>();
+        try (Connection con = ConexionDB.getConnection();
+             PreparedStatement ps = con.prepareStatement(SELECT_COMUNA);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Ciudad ciudad = new Ciudad(rs.getString("nom_ciud"));
+                ciudad.setId(rs.getInt("id_ciud"));
+                Comuna comuna = new Comuna(rs.getString("nom_com"), ciudad);
+                comuna.setId(rs.getInt("id_com"));
+                comunas.add(comuna);
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudieron cargar las comunas: " + e.getMessage(), e);
+        }
+        return comunas;
+    }
+
     // ================= USUARIO =================
 
     @Override
@@ -259,28 +287,17 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
 
     @Override
     public void ingresarUsuario(Usuario u) throws PersistenciaException {
-        try (Connection con = ConexionDB.getConnection()) {
-            con.setAutoCommit(false);
-            try (PreparedStatement ps = con.prepareStatement(INSERT_USUARIO);
-                 PreparedStatement psTipo = con.prepareStatement(INSERT_USUARIO_TIPO)) {
-                ps.setString(1, u.getRun());
-                ps.setString(2, u.getfNombre());
-                ps.setString(3, u.getsNombre());
-                ps.setString(4, u.getfApellido());
-                ps.setString(5, u.getsApellido());
-                ps.setString(6, u.getPassword());
-                ps.setString(7, u.getFono());
-                ps.executeUpdate();
-
-                psTipo.setString(1, u.getRun());
-                psTipo.setInt(2, tipoUsuarioId(u));
-                psTipo.executeUpdate();
-
-                con.commit();
-            } catch (SQLException e) {
-                con.rollback();
-                throw e;
-            }
+        try (Connection con = ConexionDB.getConnection();
+             PreparedStatement ps = con.prepareStatement(INSERT_USUARIO)) {
+            ps.setString(1, u.getRun());
+            ps.setString(2, u.getfNombre());
+            ps.setString(3, u.getsNombre());
+            ps.setString(4, u.getfApellido());
+            ps.setString(5, u.getsApellido());
+            ps.setString(6, u.getPassword());
+            ps.setString(7, u.getFono());
+            ps.setInt(8, tipoUsuarioId(con, u));
+            ps.executeUpdate();
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo ingresar el usuario: " + e.getMessage(), e);
         }
@@ -296,7 +313,8 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
             ps.setString(4, u.getsApellido());
             ps.setString(5, u.getPassword());
             ps.setString(6, u.getFono());
-            ps.setString(7, u.getRun());
+            ps.setInt(7, tipoUsuarioId(con, u));
+            ps.setString(8, u.getRun());
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo actualizar el usuario: " + e.getMessage(), e);
@@ -305,32 +323,40 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
 
     @Override
     public void eliminarUsuario(Usuario u) throws PersistenciaException {
-        try (Connection con = ConexionDB.getConnection()) {
-            con.setAutoCommit(false);
-            try (PreparedStatement psTipo = con.prepareStatement(DELETE_USUARIO_TIPO);
-                 PreparedStatement ps = con.prepareStatement(DELETE_USUARIO)) {
-                psTipo.setString(1, u.getRun());
-                psTipo.executeUpdate();
-
-                ps.setString(1, u.getRun());
-                ps.executeUpdate();
-
-                con.commit();
-            } catch (SQLException e) {
-                con.rollback();
-                throw e;
-            }
+        try (Connection con = ConexionDB.getConnection();
+             PreparedStatement ps = con.prepareStatement(DELETE_USUARIO)) {
+            ps.setString(1, u.getRun());
+            ps.executeUpdate();
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo eliminar el usuario: " + e.getMessage(), e);
         }
     }
 
-    // 2 = Administracion, 3 = Bodegero, 4 = Cajero (tabla TIPO_USER)
-    private int tipoUsuarioId(Usuario u) {
-        if (u instanceof Administracion) return 2;
-        if (u instanceof Bodegero) return 3;
-        if (u instanceof Cajero) return 4;
-        throw new IllegalArgumentException("Este tipo de usuario no tiene id en la base de datos.");
+    private int tipoUsuarioId(Connection con, Usuario u) throws SQLException {
+        String[] nombresTipo;
+        if (u instanceof Administracion) {
+            nombresTipo = new String[]{"ADMINISTRACION", "ADMINISTRACIÓN", "ADMIN"};
+        } else if (u instanceof Bodegero) {
+            nombresTipo = new String[]{"BODEGUERO", "BODEGERO"};
+        } else if (u instanceof Cajero) {
+            nombresTipo = new String[]{"CAJERO"};
+        } else {
+            throw new IllegalArgumentException("Este tipo de usuario no tiene id en la base de datos.");
+        }
+
+        String consulta = "SELECT id_user FROM TIPO_USER WHERE UPPER(nom_tipo_user) = ?";
+        for (String nombreTipo : nombresTipo) {
+            try (PreparedStatement ps = con.prepareStatement(consulta)) {
+                ps.setString(1, nombreTipo);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return rs.getInt("id_user");
+                    }
+                }
+            }
+        }
+        throw new SQLException("No se encontró el tipo de usuario en TIPO_USER: "
+                + String.join("/", nombresTipo));
     }
 
     // ================= BOLETA =================

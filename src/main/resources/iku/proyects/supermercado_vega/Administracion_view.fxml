@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1000.0" styleClass="fondo_Principal" stylesheets="@css/Administracion.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iku.proyects.supermercado_vega.controller.AdministracionController">
+   <children>
+      <VBox prefHeight="650.0" prefWidth="250.0" styleClass="menu_barra" stylesheets="@css/Administracion.css">
+         <children>
+            <VBox prefHeight="90.0" prefWidth="250.0" styleClass="menu_logo" stylesheets="@css/Administracion.css">
+               <children>
+                  <Label styleClass="menu_logoFont" text="Super Vega" />
+               </children></VBox>
+            <Label styleClass="font_menuBar" stylesheets="@css/Administracion.css" text="ADMINISTRACION">
+               <VBox.margin>
+                  <Insets bottom="25.0" top="100.0" />
+               </VBox.margin></Label>
+            <Button fx:id="btn_menuProv" mnemonicParsing="false" onAction="#onAbrirMenuProv" styleClass="btn_AgregarProv" stylesheets="@css/Administracion.css" text="Menu Proveedor">
+               <VBox.margin>
+                  <Insets bottom="25.0" />
+               </VBox.margin></Button>
+            <Button fx:id="btn_menuUser" mnemonicParsing="false" onAction="#onAbrirMenuUser" styleClass="btn_CrearUser" stylesheets="@css/Administracion.css" text="Menu Usuarios" />
+            <AnchorPane prefHeight="80.0" prefWidth="250.0" styleClass="userProfile" stylesheets="@css/Administracion.css">
+               <VBox.margin>
+                  <Insets top="230.0" />
+               </VBox.margin>
+               <children>
+                  <Label fx:id="username" layoutY="14.0" prefHeight="21.0" prefWidth="252.0" styleClass="nombreUser" stylesheets="@css/Administracion.css" text="user" />
+                  <Button layoutX="80.0" layoutY="40.0" mnemonicParsing="false" onAction="#onCerrarSesion" styleClass="btn_CerrarUser" stylesheets="@css/Administracion.css" text="Cerrar Seccion">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor></Button>
+               </children>
+            </AnchorPane>
+         </children>
+      </VBox>
+      <HBox alignment="CENTER" layoutX="260.0" layoutY="35.0" prefHeight="150.0" prefWidth="727.0">
+         <children>
+            <VBox prefHeight="130.0" prefWidth="129.0" styleClass="ventasHoy" stylesheets="@css/Administracion.css">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+               <children>
+                  <AnchorPane prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <AnchorPane layoutX="48.0" layoutY="14.0" prefHeight="40.0" prefWidth="40.0" styleClass="colorVent" />
+                        <Label layoutX="4.0" layoutY="57.0" prefHeight="17.0" prefWidth="129.0" styleClass="fondInfo" text="Ventas Hoy" />
+                        <Label fx:id="VentasHoy" alignment="CENTER" layoutX="1.0" layoutY="91.0" prefHeight="27.0" prefWidth="135.0" styleClass="plataLabel" text="\$0" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font></Label>
+                     </children></AnchorPane>
+               </children></VBox>
+            <VBox layoutX="10.0" layoutY="10.0" prefHeight="130.0" prefWidth="129.0" styleClass="TotalVendido" stylesheets="@css/Administracion.css">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+               <children>
+                  <AnchorPane prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <AnchorPane layoutX="48.0" layoutY="14.0" prefHeight="40.0" prefWidth="40.0" styleClass="colortotalVent" />
+                        <Label layoutX="3.0" layoutY="57.0" prefHeight="17.0" prefWidth="129.0" styleClass="fondInfo" text="Venta Semanal" />
+                        <Label fx:id="VentaSemanal" alignment="CENTER" layoutX="1.0" layoutY="90.0" prefHeight="27.0" prefWidth="135.0" styleClass="plataLabel" text="\$0" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children></AnchorPane>
+               </children></VBox>
+            <VBox layoutX="139.0" layoutY="10.0" prefHeight="130.0" prefWidth="129.0" styleClass="productosTotales" stylesheets="@css/Administracion.css">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+               <children>
+                  <AnchorPane prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <AnchorPane layoutX="48.0" layoutY="14.0" prefHeight="40.0" prefWidth="40.0" styleClass="colorTotalVendidoMensual" />
+                        <Label layoutX="4.0" layoutY="57.0" prefHeight="17.0" prefWidth="129.0" styleClass="fondInfo" text="Venta Mensual" />
+                        <Label fx:id="VentaMensual" alignment="CENTER" layoutX="2.0" layoutY="88.0" prefHeight="27.0" prefWidth="135.0" styleClass="plataLabel" text="\$0" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children></AnchorPane>
+               </children></VBox>
+            <VBox layoutX="268.0" layoutY="10.0" prefHeight="130.0" prefWidth="129.0" styleClass="ProductosVendidos" stylesheets="@css/Administracion.css">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+               <children>
+                  <AnchorPane prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <AnchorPane layoutX="48.0" layoutY="14.0" prefHeight="40.0" prefWidth="40.0" styleClass="TotalPromedioSemanal" />
+                        <Label layoutX="4.0" layoutY="57.0" prefHeight="17.0" prefWidth="129.0" styleClass="fondInfo" text="Promedio Semanal" />
+                        <Label fx:id="PromedioVenta" alignment="CENTER" layoutX="1.0" layoutY="89.0" prefHeight="27.0" prefWidth="135.0" styleClass="plataLabel" text="\$0" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children></AnchorPane>
+               </children></VBox>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" layoutX="260.0" layoutY="200.0" prefHeight="182.0" prefWidth="727.0" styleClass="boxExtra2">
+         <children>
+            <VBox layoutX="268.0" layoutY="10.0" prefHeight="130.0" prefWidth="129.0" styleClass="boxExtra" stylesheets="@css/Administracion.css">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+               <children>
+                  <AnchorPane prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <AnchorPane layoutX="48.0" layoutY="14.0" prefHeight="40.0" prefWidth="40.0" styleClass="totalvenProdhoy" />
+                        <Label layoutX="4.0" layoutY="57.0" prefHeight="17.0" prefWidth="129.0" styleClass="fondInfo" text="Productos Vendidos" />
+                        <Label layoutX="4.0" layoutY="74.0" prefHeight="17.0" prefWidth="129.0" styleClass="fondInfo" text="Hoy" />
+                        <Label fx:id="ProductosVendidosHoy" alignment="CENTER" layoutX="1.0" layoutY="111.0" prefHeight="27.0" prefWidth="135.0" styleClass="plataLabel" text="0" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </VBox>
+            <VBox layoutX="239.0" layoutY="10.0" prefHeight="130.0" prefWidth="129.0" styleClass="boxExtra" stylesheets="@css/Administracion.css">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+               <children>
+                  <AnchorPane prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <AnchorPane layoutX="48.0" layoutY="14.0" prefHeight="40.0" prefWidth="40.0" styleClass="prodSemVend" />
+                        <Label layoutX="4.0" layoutY="57.0" prefHeight="17.0" prefWidth="129.0" styleClass="fondInfo" text="Productos Vendidos" />
+                        <Label layoutX="4.0" layoutY="74.0" prefHeight="17.0" prefWidth="129.0" styleClass="fondInfo" text="Semanal" />
+                        <Label fx:id="ProdVendSemanal" alignment="CENTER" layoutX="1.0" layoutY="112.0" prefHeight="27.0" prefWidth="135.0" styleClass="plataLabel" text="0" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </VBox>
+            <VBox layoutX="84.0" layoutY="10.0" prefHeight="130.0" prefWidth="129.0" styleClass="TotalidadProd" stylesheets="@css/Administracion.css">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+               <children>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <Label layoutX="14.0" layoutY="9.0" text="Ventas Por Semana" />
+                        <Label layoutX="196.0" layoutY="9.0" prefHeight="17.0" prefWidth="85.0" text="Ultimos 7 Dias" />
+                        <BarChart fx:id="tablaVentaSemanal" layoutX="6.0" layoutY="26.0" prefHeight="150.0" prefWidth="282.0">
+                          <xAxis>
+                            <CategoryAxis side="BOTTOM" />
+                          </xAxis>
+                          <yAxis>
+                            <NumberAxis side="LEFT" />
+                          </yAxis>
+                        </BarChart>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" layoutX="260.0" layoutY="393.0" prefHeight="217.0" prefWidth="727.0">
+         <children>
+            <VBox prefHeight="130.0" prefWidth="304.0" styleClass="ProductosMasVendidos" stylesheets="@css/Administracion.css">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+               <children>
+                  <HBox prefHeight="31.0" prefWidth="600.0">
+                     <children>
+                        <Label styleClass="font_ProdMas" stylesheets="@css/Administracion.css" text="Productos mas Vendidos" />
+                     </children>
+                  </HBox>
+                  <TableView prefHeight="200.0" prefWidth="200.0" styleClass="listaProd" stylesheets="@css/Administracion.css">
+                    <columns>
+                      <TableColumn fx:id="tablaProdAdm" prefWidth="230.0" styleClass="barraTabla" text="Producto" />
+                      <TableColumn fx:id="tablaCanAdm" minWidth="0.0" prefWidth="61.0" styleClass="barraTabla" text="Cantidad" />
+                        <TableColumn fx:id="tablaPrecioAdm" minWidth="0.0" prefWidth="117.0" styleClass="barraTabla" text="Precio unitario" />
+                        <TableColumn fx:id="tablaTotalAdm" prefWidth="70.0" styleClass="barraTabla" text="Total" />
+                        <TableColumn fx:id="tablaProvAdm" prefWidth="121.0" styleClass="barraTabla" text="Proveedor" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <AnchorPane fx:id="menuProveedorCrear" layoutX="252.0" prefHeight="650.0" prefWidth="905.0" styleClass="menuProveedor" stylesheets="@css/Administracion.css" visible="false">
+         <children>
+            <Label alignment="CENTER" layoutX="300.0" layoutY="14.0" prefHeight="40.0" prefWidth="300.0" text="Gestión de Proveedores">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Label>
+            <Label layoutX="60.0" layoutY="100.0" text="Nombre">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="nomProv" layoutX="200.0" layoutY="97.0" prefWidth="250.0" />
+
+            <Label layoutX="60.0" layoutY="140.0" text="Ciudad">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <ChoiceBox fx:id="ciudad" layoutX="200.0" layoutY="137.0" prefWidth="250.0" />
+
+            <Label layoutX="60.0" layoutY="180.0" text="Comuna">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <ChoiceBox fx:id="comuna" layoutX="200.0" layoutY="177.0" prefWidth="250.0" />
+            <Button fx:id="btnAgregarProv" layoutX="200.0" layoutY="240.0" mnemonicParsing="false" onAction="#onAgregarProveedor" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Agregar" textFill="WHITE" />
+            <Button fx:id="btnModificarProv" layoutX="320.0" layoutY="240.0" mnemonicParsing="false" onAction="#onModificarProveedor" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Modificar" textFill="WHITE" />
+            <Button fx:id="btnEliminarProv" layoutX="440.0" layoutY="240.0" mnemonicParsing="false" onAction="#onEliminarProveedor" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Eliminar" textFill="WHITE" />
+            <Button fx:id="btnListarProv" layoutX="560.0" layoutY="240.0" mnemonicParsing="false" onAction="#onListarProveedores" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Listar" textFill="WHITE" />
+            <Label fx:id="lblEstadoProv" layoutX="60.0" layoutY="290.0" prefWidth="780.0" text="Seleccione una acción." />
+            <TableView fx:id="tablaProveedores" layoutX="60.0" layoutY="330.0" prefHeight="260.0" prefWidth="780.0">
+               <columns>
+                  <TableColumn fx:id="colNombreProv" prefWidth="330.0" text="Proveedor" />
+                  <TableColumn fx:id="colComunaProv" prefWidth="220.0" text="Comuna" />
+                  <TableColumn fx:id="colCiudadProv" prefWidth="220.0" text="Ciudad" />
+               </columns>
+               <placeholder>
+                  <Label text="Selecciona Listar para cargar proveedores" />
+               </placeholder>
+            </TableView>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="menuUsuarioCrear" layoutX="252.0" prefHeight="650.0" prefWidth="905.0" styleClass="menuProveedor" stylesheets="@css/Administracion.css" visible="false">
+         <children>
+            <Label alignment="CENTER" layoutX="300.0" layoutY="14.0" prefHeight="40.0" prefWidth="300.0" text="Gestión de Usuarios">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Label>
+
+            <Label layoutX="60.0" layoutY="90.0" text="RUN">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="runUser" layoutX="200.0" layoutY="87.0" prefWidth="250.0" promptText="12345678K" />
+
+            <Label layoutX="60.0" layoutY="130.0" text="Primer nombre">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="nomUser" layoutX="200.0" layoutY="127.0" prefWidth="250.0" />
+            <Label layoutX="60.0" layoutY="170.0" text="Segundo nombre">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="segNomUser" layoutX="200.0" layoutY="167.0" prefWidth="250.0" />
+            <Label layoutX="60.0" layoutY="210.0" text="Primer apellido">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="apeUser" layoutX="200.0" layoutY="207.0" prefWidth="250.0" />
+            <Label layoutX="500.0" layoutY="90.0" text="Tipo de usuario">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <ChoiceBox fx:id="tipoUser" layoutX="620.0" layoutY="87.0" prefWidth="250.0" />
+            <Label layoutX="500.0" layoutY="130.0" text="Segundo apellido">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="segApeUser" layoutX="620.0" layoutY="127.0" prefWidth="250.0" />
+            <Label layoutX="500.0" layoutY="170.0" text="Fono">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="fonoUser" layoutX="620.0" layoutY="167.0" prefWidth="250.0" promptText="912345678" />
+            <Label layoutX="500.0" layoutY="210.0" text="Contraseña">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <PasswordField fx:id="passUser" layoutX="620.0" layoutY="207.0" prefWidth="250.0" />
+            <Button fx:id="btnAgregarUser" layoutX="200.0" layoutY="255.0" mnemonicParsing="false" onAction="#onAgregarUsuario" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Agregar" textFill="WHITE" />
+            <Button fx:id="btnModificarUser" layoutX="320.0" layoutY="255.0" mnemonicParsing="false" onAction="#onModificarUsuario" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Modificar" textFill="WHITE" />
+            <Button fx:id="btnEliminarUser" layoutX="440.0" layoutY="255.0" mnemonicParsing="false" onAction="#onEliminarUsuario" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Eliminar" textFill="WHITE" />
+            <Button fx:id="btnListarUser" layoutX="560.0" layoutY="255.0" mnemonicParsing="false" onAction="#onListarUsuarios" prefHeight="32.0" prefWidth="100.0" styleClass="btn_agregar" stylesheets="@css/bodegaStyle.css" text="Listar" textFill="WHITE" />
+            <Label fx:id="lblEstadoUser" layoutX="60.0" layoutY="300.0" prefWidth="780.0" text="Seleccione una acción." />
+            <TableView fx:id="tablaUsuarios" layoutX="60.0" layoutY="335.0" prefHeight="265.0" prefWidth="780.0">
+               <columns>
+                  <TableColumn fx:id="colRunUser" prefWidth="130.0" text="RUN" />
+                  <TableColumn fx:id="colNombreUser" prefWidth="330.0" text="Nombre completo" />
+                  <TableColumn fx:id="colRolUser" prefWidth="170.0" text="Tipo" />
+                  <TableColumn fx:id="colFonoUser" prefWidth="145.0" text="Fono" />
+               </columns>
+               <placeholder>
+                  <Label text="Selecciona Listar para cargar usuarios" />
+               </placeholder>
+            </TableView>
+         </children>
+      </AnchorPane>
+   </children>
+
+</AnchorPane>
