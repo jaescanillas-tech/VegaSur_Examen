@@ -61,3 +61,7 @@ Reglas de negocio adicionales:
 •	R3. Capacidad por tipo: cada tipo admite como máximo la cantidad de elementos indicada en la ficha, sin contar los que están en el último estado. Un registro que supere esa capacidad se rechaza con un mensaje que indica el motivo.
 Requisitos de interfaz adicionales:
 •	I1. Tema acorde al contexto: deben integrar un diseño simple con colores y tonalidades acorde al contexto desarrollado.
+
+Modificaciones:
+
+Se modifica el proyecto abarcando el total problema del cliente, entregando algo mas completo, se cambio el modelo codigo por AAABBB123, se integro modelo mejorable y extendible.
