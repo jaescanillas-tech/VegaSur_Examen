@@ -74,18 +74,22 @@
     -fx-font-weight: bold;
 }
 
-.stock-agotado,
+.stock-agotado {
+    -fx-background-color: #ff9459;
+    -fx-text-fill: #1E3A40;
+}
+
 .stock-bajo {
-    -fx-background-color: #F8D7DA;
-    -fx-text-fill: #842029;
+    -fx-background-color: #ffb762;
+    -fx-text-fill: #1E3A40;
 }
 
 .stock-medio {
-    -fx-background-color: #FFF3CD;
-    -fx-text-fill: #664D03;
+    -fx-background-color: #4fd190;
+    -fx-text-fill: #1E3A40;
 }
 
 .stock-alto {
-    -fx-background-color: #D1E7DD;
-    -fx-text-fill: #0F5132;
+    -fx-background-color: #1cbbc4;
+    -fx-text-fill: #1E3A40;
 }

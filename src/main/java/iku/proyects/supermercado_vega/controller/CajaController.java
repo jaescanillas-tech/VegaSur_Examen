@@ -3,9 +3,11 @@ package iku.proyects.supermercado_vega.controller;
 import iku.proyects.supermercado_vega.dao.PersistenciaException;
 import iku.proyects.supermercado_vega.dao.ProductoDao;
 import iku.proyects.supermercado_vega.dao.SQLSupermercadoDAO;
+import iku.proyects.supermercado_vega.model.Boletas.Boleta;
 import iku.proyects.supermercado_vega.model.Boletas.DetalleBoleta;
 import iku.proyects.supermercado_vega.model.Productos.Estado;
 import iku.proyects.supermercado_vega.model.Productos.Producto;
+import iku.proyects.supermercado_vega.model.Users.Cajero;
 import iku.proyects.supermercado_vega.model.Users.Usuario;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -19,6 +21,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 
 import java.text.NumberFormat;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 
@@ -63,8 +66,12 @@ public class CajaController {
     @FXML private TableColumn<Producto, String> colPrecioInventario;
     @FXML private Button btnInventario;
     @FXML private Button btnCaja;
+    @FXML private Button btnEfectivo;
+    @FXML private Button btnTarjeta;
+    @FXML private Button btnTransferencia;
 
     private Usuario usuario;
+    private String metodoPago;
 
     @FXML
     public void initialize() {
@@ -195,27 +202,74 @@ public class CajaController {
 
     @FXML
     private void onEfectivo() {
-
+        seleccionarMetodoPago("Efectivo", btnEfectivo);
     }
 
     @FXML
     private void onTarjeta() {
-
+        seleccionarMetodoPago("Tarjeta", btnTarjeta);
     }
 
     @FXML
     private void onTransferencia() {
+        seleccionarMetodoPago("Transferencia", btnTransferencia);
+    }
 
+    private void seleccionarMetodoPago(String metodo, Button botonSeleccionado) {
+        metodoPago = metodo;
+        btnEfectivo.getStyleClass().setAll("btn-pago");
+        btnTarjeta.getStyleClass().setAll("btn-pago");
+        btnTransferencia.getStyleClass().setAll("btn-pago");
+        botonSeleccionado.getStyleClass().setAll("btn-pago-seleccionado");
+        textMetodoPago.setText("Método de pago: " + metodo);
     }
 
     @FXML
     private void onFinalizarVenta() {
+        if (!(usuario instanceof Cajero cajero)) {
+            mostrarAviso("No se encontró el usuario cajero de esta sesión.");
+            return;
+        }
+        if (detallesVenta.isEmpty()) {
+            mostrarAviso("Agrega al menos un producto antes de finalizar la venta.");
+            return;
+        }
+        if (metodoPago == null) {
+            mostrarAviso("Selecciona efectivo, tarjeta o transferencia antes de finalizar.");
+            return;
+        }
 
+        double total = detallesVenta.stream().mapToDouble(DetalleBoleta::subtotal).sum();
+        double neto = total / 1.19;
+        Boleta boleta = new Boleta(LocalDate.now(), cajero, neto, total);
+        detallesVenta.forEach(boleta::agregarDetalle);
+        try {
+            new SQLSupermercadoDAO().ingresarBoleta(boleta);
+            detallesVenta.clear();
+            metodoPago = null;
+            textMetodoPago.setText("Método de pago");
+            btnEfectivo.getStyleClass().setAll("btn-verde");
+            btnTarjeta.getStyleClass().setAll("btn-pago");
+            btnTransferencia.getStyleClass().setAll("btn-pago");
+            actualizarResumen();
+            if (panelInventarioVenta.isVisible()) {
+                mostrarInventario("");
+            }
+            mostrarAviso("Venta registrada correctamente.\nBoleta N.º " + boleta.getId()
+                    + "\nTotal: " + formatoMoneda.format(total));
+        } catch (PersistenciaException e) {
+            mostrarAviso("No se pudo finalizar la venta. No se vació el carrito.\n" + e.getMessage());
+        }
     }
 
     @FXML
     private void onCancelarVenta() {
         detallesVenta.clear();
+        metodoPago = null;
+        textMetodoPago.setText("Método de pago");
+        btnEfectivo.getStyleClass().setAll("btn-verde");
+        btnTarjeta.getStyleClass().setAll("btn-pago");
+        btnTransferencia.getStyleClass().setAll("btn-pago");
         actualizarResumen();
     }
 

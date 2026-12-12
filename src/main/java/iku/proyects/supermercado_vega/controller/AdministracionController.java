@@ -26,6 +26,7 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import java.io.IOException;
@@ -96,10 +97,20 @@ public class AdministracionController {
     @FXML private TableColumn<Usuario, String> colFonoUser;
     @FXML private Label lblEstadoUser;
     @FXML private AnchorPane menuUsuarioCrear;
+    @FXML private AnchorPane menuBoletas;
+    @FXML private TableView<FilaBoleta> tablaBoletas;
+    @FXML private TableColumn<FilaBoleta, String> colNumeroBoleta;
+    @FXML private TableColumn<FilaBoleta, String> colFechaBoleta;
+    @FXML private TableColumn<FilaBoleta, String> colCajeroBoleta;
+    @FXML private TableColumn<FilaBoleta, String> colDetalleBoleta;
+    @FXML private TableColumn<FilaBoleta, String> colNetoBoleta;
+    @FXML private TableColumn<FilaBoleta, String> colTotalBoleta;
+    @FXML private Label lblEstadoBoletas;
     @FXML private Label username;
 
     // Una fila de la tabla de productos más vendidos
     public record FilaProducto(String producto, int cantidad, String precioUnitario, String total, String proveedor) {}
+    public record FilaBoleta(String numero, String fecha, String cajero, String detalle, String neto, String total) {}
 
     // Se llama solo al cargar la pantalla
     @FXML
@@ -121,9 +132,33 @@ public class AdministracionController {
         colFonoUser.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFono()));
         tablaUsuarios.setOnMouseClicked(e -> cargarUsuarioSeleccionado());
 
+        colNumeroBoleta.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().numero()));
+        colFechaBoleta.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().fecha()));
+        colCajeroBoleta.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().cajero()));
+        colDetalleBoleta.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().detalle()));
+        colDetalleBoleta.setCellFactory(column -> new TableCell<>() {
+            private final Text detalle = new Text();
+
+            {
+                detalle.wrappingWidthProperty().bind(widthProperty().subtract(12));
+                setGraphic(detalle);
+            }
+
+            @Override
+            protected void updateItem(String valor, boolean empty) {
+                super.updateItem(valor, empty);
+                detalle.setText(empty || valor == null ? "" : valor);
+                setGraphic(empty ? null : detalle);
+            }
+        });
+        colNetoBoleta.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().neto()));
+        colTotalBoleta.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().total()));
+
         // ventana invisible
         menuProveedorCrear.setVisible(false);
         menuUsuarioCrear.setVisible(false);
+        menuBoletas.setVisible(false);
+        menuBoletas.setManaged(false);
 
         // Al elegir ciudad, se muestran solo sus comunas
         ciudad.setOnAction(e -> mostrarComunasDeCiudad());
@@ -138,37 +173,98 @@ public class AdministracionController {
     }
 
     // Ventanas abrir
+    @FXML
     public void onAbrirMenuProv(){
         if (menuProveedorCrear.isVisible()) {
-            menuProveedorCrear.setVisible(false);
+            cerrarMenus();
             return;
         }
+        cerrarMenus();
         menuProveedorCrear.setVisible(true);
+        menuProveedorCrear.setManaged(true);
         onListarProveedores();
     }
 
     // Guarda el usuario que inició sesión
 
     public void setUsuario(Usuario usuario) {
-        System.out.println("USUARIO = " + usuario);
         this.usuario = usuario;
         username.setText(usuario.nombreCompleto());
-        System.out.println("CAMPO username = " + username);
+        if (usuario instanceof Administracion admin) {
+            administracion = admin;
+            actualizar();
+        }
     }
 
+    @FXML
     public void onAbrirMenuUser(){
         if (menuUsuarioCrear.isVisible()) {
-            menuUsuarioCrear.setVisible(false);
+            cerrarMenus();
             return;
         }
+        cerrarMenus();
         menuUsuarioCrear.setVisible(true);
+        menuUsuarioCrear.setManaged(true);
         onListarUsuarios();
+    }
+
+    @FXML
+    private void onAbrirMenuBoletas() {
+        if (menuBoletas.isVisible()) {
+            cerrarMenus();
+            return;
+        }
+        cerrarMenus();
+        menuBoletas.setVisible(true);
+        menuBoletas.setManaged(true);
+        onListarBoletas();
+        actualizar();
+    }
+
+    private void cerrarMenus() {
+        menuProveedorCrear.setVisible(false);
+        menuProveedorCrear.setManaged(false);
+        menuUsuarioCrear.setVisible(false);
+        menuUsuarioCrear.setManaged(false);
+        menuBoletas.setVisible(false);
+        menuBoletas.setManaged(false);
     }
 
 
     @FXML
     private void onActualizar() {
         actualizar();
+    }
+
+    @FXML
+    private void onListarBoletas() {
+        try {
+            List<FilaBoleta> filas = boletaDao.obtenerBoleta().stream()
+                    .sorted(Comparator.comparingInt(Boleta::getId).reversed())
+                    .map(boleta -> {
+                        String detalle = boleta.getDetalles().stream()
+                                .map(d -> "%s — %s × %d (%s c/u; %s)".formatted(
+                                        d.getProducto().getCodigo(),
+                                        d.getProducto().getNombre(),
+                                        d.getCantidad(),
+                                        pesos(d.getPrecioUnitario()),
+                                        pesos(d.subtotal())))
+                                .collect(Collectors.joining("\n"));
+                        return new FilaBoleta(
+                                String.valueOf(boleta.getId()),
+                                boleta.getDate_Boleta().toString(),
+                                boleta.getUsuarioCaja().nombreCompleto(),
+                                detalle,
+                                pesos(boleta.getMonto_neto()),
+                                pesos(boleta.getTotal()));
+                    })
+                    .toList();
+            tablaBoletas.setItems(FXCollections.observableArrayList(filas));
+            lblEstadoBoletas.setText(filas.size() + (filas.size() == 1
+                    ? " boleta registrada." : " boletas registradas."));
+        } catch (PersistenciaException e) {
+            lblEstadoBoletas.setText("No se pudieron cargar las boletas: " + e.getMessage());
+        }
     }
 
     // Cerrar Seccion

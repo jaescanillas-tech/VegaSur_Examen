@@ -24,9 +24,14 @@
                   <Insets bottom="25.0" />
                </VBox.margin></Button>
             <Button fx:id="btn_menuUser" mnemonicParsing="false" onAction="#onAbrirMenuUser" styleClass="btn_CrearUser" stylesheets="@css/Administracion.css" text="Menu Usuarios" />
+            <Button fx:id="btn_menuBoletas" mnemonicParsing="false" onAction="#onAbrirMenuBoletas" styleClass="btn_CrearUser" stylesheets="@css/Administracion.css" text="Menu Boletas">
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Button>
             <AnchorPane prefHeight="80.0" prefWidth="250.0" styleClass="userProfile" stylesheets="@css/Administracion.css">
                <VBox.margin>
-                  <Insets top="230.0" />
+                  <Insets top="170.0" />
                </VBox.margin>
                <children>
                   <Label fx:id="username" layoutY="14.0" prefHeight="21.0" prefWidth="252.0" styleClass="nombreUser" stylesheets="@css/Administracion.css" text="user" />
@@ -308,6 +313,32 @@
                </columns>
                <placeholder>
                   <Label text="Selecciona Listar para cargar usuarios" />
+               </placeholder>
+            </TableView>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="menuBoletas" layoutX="252.0" prefHeight="650.0" prefWidth="905.0"
+                  styleClass="menuProveedor" stylesheets="@css/Administracion.css" visible="false" managed="false">
+         <children>
+            <Label alignment="CENTER" layoutX="300.0" layoutY="14.0" prefHeight="40.0" prefWidth="300.0"
+                   text="Boletas de venta">
+               <font>
+                  <Font size="28.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblEstadoBoletas" layoutX="60.0" layoutY="70.0" prefWidth="780.0"
+                   text="Boletas registradas" />
+            <TableView fx:id="tablaBoletas" layoutX="35.0" layoutY="105.0" prefHeight="510.0" prefWidth="835.0">
+               <columns>
+                  <TableColumn fx:id="colNumeroBoleta" prefWidth="65.0" text="N.º" />
+                  <TableColumn fx:id="colFechaBoleta" prefWidth="95.0" text="Fecha" />
+                  <TableColumn fx:id="colCajeroBoleta" prefWidth="150.0" text="Cajero" />
+                  <TableColumn fx:id="colDetalleBoleta" prefWidth="285.0" text="Detalle (producto, cantidad y precio)" />
+                  <TableColumn fx:id="colNetoBoleta" prefWidth="105.0" text="Neto" />
+                  <TableColumn fx:id="colTotalBoleta" prefWidth="105.0" text="Total" />
+               </columns>
+               <placeholder>
+                  <Label text="Todavía no hay boletas registradas" />
                </placeholder>
             </TableView>
          </children>

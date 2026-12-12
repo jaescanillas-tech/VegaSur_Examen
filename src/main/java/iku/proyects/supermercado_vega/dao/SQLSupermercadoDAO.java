@@ -148,12 +148,28 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
 
     @Override
     public void eliminarProducto(Producto p) throws PersistenciaException {
-        try (Connection con = ConexionDB.getConnection();
-             PreparedStatement ps = con.prepareStatement(DELETE_PRODUCTO)) {
-            ps.setString(1, p.getCodigo());
-            ps.setString(2, p.getProveedor());
-            ps.executeUpdate();
+        try (Connection con = ConexionDB.getConnection()) {
+            int referencias = contarReferencias(con,
+                    "SELECT COUNT(*) FROM DETALLE_BOLETA WHERE codigo_producto = ? "
+                            + "AND id_proveedor = (SELECT id_prov FROM PROVEEDOR WHERE nom_prov = ?)",
+                    p.getCodigo(), p.getProveedor());
+            if (referencias > 0) {
+                throw new PersistenciaException("No se puede eliminar el producto " + p.getCodigo()
+                        + " porque aparece en " + referencias + " detalle(s) de boleta. "
+                        + "Se conserva para no alterar el historial de ventas.");
+            }
+            try (PreparedStatement ps = con.prepareStatement(DELETE_PRODUCTO)) {
+                ps.setString(1, p.getCodigo());
+                ps.setString(2, p.getProveedor());
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("No se encontró el producto para eliminar.");
+                }
+            }
         } catch (SQLException e) {
+            if (e.getErrorCode() == 2292) {
+                throw new PersistenciaException("No se puede eliminar el producto porque está asociado "
+                        + "a registros del historial de ventas.", e);
+            }
             throw new PersistenciaException("No se pudo eliminar el producto: " + e.getMessage(), e);
         }
     }
@@ -224,12 +240,41 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
 
     @Override
     public void eliminarProveedor(Proveedor proveedor) throws PersistenciaException {
-        try (Connection con = ConexionDB.getConnection();
-             PreparedStatement ps = con.prepareStatement(DELETE_PROVEEDOR)) {
-            ps.setInt(1, proveedor.getId());
-            ps.executeUpdate();
+        try (Connection con = ConexionDB.getConnection()) {
+            int productos = contarReferencias(con,
+                    "SELECT COUNT(*) FROM PRODUCTO WHERE id_prov = ?", proveedor.getId());
+            if (productos > 0) {
+                throw new PersistenciaException("No se puede eliminar el proveedor "
+                        + proveedor.getNombre() + " porque tiene " + productos
+                        + " producto(s) asociado(s). Elimina primero los productos que no tengan historial "
+                        + "de ventas; los productos vendidos deben conservarse.");
+            }
+            try (PreparedStatement ps = con.prepareStatement(DELETE_PROVEEDOR)) {
+                ps.setInt(1, proveedor.getId());
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("No se encontró el proveedor para eliminar.");
+                }
+            }
         } catch (SQLException e) {
+            if (e.getErrorCode() == 2292) {
+                throw new PersistenciaException("No se puede eliminar el proveedor porque todavía tiene "
+                        + "productos asociados.", e);
+            }
             throw new PersistenciaException("No se pudo eliminar el proveedor: " + e.getMessage(), e);
+        }
+    }
+
+    private int contarReferencias(Connection con, String consulta, Object... parametros) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement(consulta)) {
+            for (int i = 0; i < parametros.length; i++) {
+                ps.setObject(i + 1, parametros[i]);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new SQLException("La consulta de referencias no devolvió resultados.");
+                }
+                return rs.getInt(1);
+            }
         }
     }
 
@@ -323,11 +368,25 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
 
     @Override
     public void eliminarUsuario(Usuario u) throws PersistenciaException {
-        try (Connection con = ConexionDB.getConnection();
-             PreparedStatement ps = con.prepareStatement(DELETE_USUARIO)) {
-            ps.setString(1, u.getRun());
-            ps.executeUpdate();
+        try (Connection con = ConexionDB.getConnection()) {
+            int boletas = contarReferencias(con,
+                    "SELECT COUNT(*) FROM BOLETA WHERE run_cajero = ?", u.getRun());
+            if (boletas > 0) {
+                throw new PersistenciaException("No se puede eliminar al usuario " + u.getRun()
+                        + " porque está asociado a " + boletas + " boleta(s). "
+                        + "Se conserva para proteger el historial de ventas.");
+            }
+            try (PreparedStatement ps = con.prepareStatement(DELETE_USUARIO)) {
+                ps.setString(1, u.getRun());
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("No se encontró el usuario para eliminar.");
+                }
+            }
         } catch (SQLException e) {
+            if (e.getErrorCode() == 2292) {
+                throw new PersistenciaException("No se puede eliminar al usuario porque está asociado "
+                        + "a boletas del historial.", e);
+            }
             throw new PersistenciaException("No se pudo eliminar el usuario: " + e.getMessage(), e);
         }
     }
@@ -383,33 +442,67 @@ public class SQLSupermercadoDAO implements ProductoDao, ProveedorDao, UsuarioDao
 
     @Override
     public void ingresarBoleta(Boleta boleta) throws PersistenciaException {
+        if (boleta.getDetalles().isEmpty()) {
+            throw new PersistenciaException("No se puede registrar una boleta sin productos.");
+        }
         try (Connection con = ConexionDB.getConnection()) {
             con.setAutoCommit(false);
-            try (PreparedStatement psB = con.prepareStatement(INSERT_BOLETA, new String[]{"ID_BOLETA"})) {
-                psB.setString(1, boleta.getNombreEmpresa());
-                psB.setDate(2, Date.valueOf(boleta.getDate_Boleta()));
-                psB.setString(3, boleta.getRutEmpresa());
-                psB.setString(4, boleta.getUsuarioCaja().getRun());
-                psB.setDouble(5, boleta.getMonto_neto());
-                psB.setDouble(6, boleta.getTotal());
-                psB.executeUpdate();
-                try (ResultSet keys = psB.getGeneratedKeys()) {
-                    if (keys.next()) {
+            try {
+                try (PreparedStatement psStock = con.prepareStatement("""
+                        UPDATE PRODUCTO
+                        SET stock = stock - ?
+                        WHERE codigo = ?
+                          AND id_prov = (SELECT id_prov FROM PROVEEDOR WHERE nom_prov = ?)
+                          AND stock >= ?
+                          AND estado = 'EnGondola'
+                          AND (date_venc IS NULL OR date_venc > TRUNC(SYSDATE))
+                        """)) {
+                    for (DetalleBoleta detalle : boleta.getDetalles()) {
+                        psStock.setInt(1, detalle.getCantidad());
+                        psStock.setString(2, detalle.getProducto().getCodigo());
+                        psStock.setString(3, detalle.getProducto().getProveedor());
+                        psStock.setInt(4, detalle.getCantidad());
+                        if (psStock.executeUpdate() != 1) {
+                            throw new SQLException("Stock insuficiente o producto no disponible en góndola: "
+                                    + detalle.getProducto().getCodigo());
+                        }
+                    }
+                }
+
+                try (PreparedStatement psB = con.prepareStatement(INSERT_BOLETA, new String[]{"ID_BOLETA"})) {
+                    psB.setString(1, boleta.getNombreEmpresa());
+                    psB.setDate(2, Date.valueOf(boleta.getDate_Boleta()));
+                    psB.setString(3, boleta.getRutEmpresa());
+                    psB.setString(4, boleta.getUsuarioCaja().getRun());
+                    psB.setDouble(5, boleta.getMonto_neto());
+                    psB.setDouble(6, boleta.getTotal());
+                    psB.executeUpdate();
+                    try (ResultSet keys = psB.getGeneratedKeys()) {
+                        if (!keys.next()) {
+                            throw new SQLException("No se pudo obtener el folio de la boleta.");
+                        }
                         boleta.setId(keys.getInt(1));
                     }
                 }
-            }
-            try (PreparedStatement psD = con.prepareStatement(INSERT_DETALLE)) {
-                for (DetalleBoleta d : boleta.getDetalles()) {
-                    psD.setString(1, d.getProducto().getCodigo());
-                    psD.setString(2, d.getProducto().getProveedor());
-                    psD.setInt(3, d.getCantidad());
-                    psD.setDouble(4, d.getPrecioUnitario());
-                    psD.setInt(5, boleta.getId());
-                    psD.executeUpdate();
+                try (PreparedStatement psD = con.prepareStatement(INSERT_DETALLE)) {
+                    for (DetalleBoleta d : boleta.getDetalles()) {
+                        psD.setString(1, d.getProducto().getCodigo());
+                        psD.setString(2, d.getProducto().getProveedor());
+                        psD.setInt(3, d.getCantidad());
+                        psD.setDouble(4, d.getPrecioUnitario());
+                        psD.setInt(5, boleta.getId());
+                        psD.executeUpdate();
+                    }
                 }
+                con.commit();
+            } catch (SQLException e) {
+                try {
+                    con.rollback();
+                } catch (SQLException rollbackError) {
+                    e.addSuppressed(rollbackError);
+                }
+                throw e;
             }
-            con.commit();
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo ingresar la boleta: " + e.getMessage(), e);
         }

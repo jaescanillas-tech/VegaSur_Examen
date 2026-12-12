@@ -204,6 +204,17 @@
     -fx-background-color: #A2D9E6;
 }
 
+.btn-pago-seleccionado {
+    -fx-background-color: #63CAA7;
+    -fx-text-fill: #1E3A40;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-border-color: #26798E;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
 .btn-escanear {
     -fx-background-color: #36ACC9;
     -fx-text-fill: #FFFFFF;
